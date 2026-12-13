@@ -30,7 +30,6 @@ export interface ShopBilling {
   totalPaid: number;
   lastPaidAt: string | null;
   orders30d: number;
-  gmv30d: number;
   commission30d: number;
   messages30d: number;
 }

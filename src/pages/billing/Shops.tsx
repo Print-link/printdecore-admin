@@ -9,7 +9,7 @@ import { iosInputCls } from '../../components/ui/FormField';
 const selectCls = `${iosInputCls.replace('w-full', 'w-auto')} bg-white shadow-ios`;
 import { Pagination } from '../../components/Pagination';
 import { BillingFrame, LoadError } from './BillingFrame';
-import { SEGMENT_LABEL, cedis, day, ghs, segmentTone, shopTitle, standing, toneText } from './format';
+import { SEGMENT_LABEL, day, ghs, segmentTone, shopTitle, standing, toneText } from './format';
 
 const SEGMENTS: Segment[] = ['all', 'paying', 'due_soon', 'past_due', 'trialing', 'trial_ending', 'cancelling', 'payg', 'complimentary', 'lapsed', 'no_plan', 'unbilled'];
 const PLANS = [
@@ -24,7 +24,6 @@ const SORTS = [
   { value: 'renewal', label: 'Next date first' },
   { value: 'mrr', label: 'Monthly value' },
   { value: 'orders', label: 'Most orders' },
-  { value: 'gmv', label: 'Most sales' },
   { value: 'paid', label: 'Most paid' },
   { value: 'name', label: 'Name' },
 ];
@@ -169,7 +168,6 @@ export const BillingShops = () => {
                       <td className="px-3 py-2.5 text-right tabular-nums text-ios-label">{s.mrr ? ghs(s.mrr) : '—'}</td>
                       <td className="px-3 py-2.5 text-right tabular-nums text-ios-label">
                         {s.orders30d || '—'}
-                        {s.orders30d > 0 && <span className="block text-xs text-ios-secondary-label">{cedis(s.gmv30d)}</span>}
                       </td>
                       <td className="px-3 py-2.5 text-right tabular-nums text-ios-label">{s.totalPaid ? ghs(s.totalPaid) : '—'}</td>
                       <td className="whitespace-nowrap px-5 py-2.5 text-right text-ios-secondary-label">{day(s.joinedAt)}</td>
@@ -217,7 +215,6 @@ function downloadCsv(shops: ShopBilling[], segment: Segment) {
     ['Paid to date (GHS)', (s) => (s.totalPaid / 100).toFixed(2)],
     ['Last payment', (s) => s.lastPaidAt?.slice(0, 10) ?? ''],
     ['Orders, 30 days', (s) => s.orders30d],
-    ['Sales, 30 days (GHS)', (s) => s.gmv30d.toFixed(2)],
     ['WhatsApp messages, 30 days', (s) => s.messages30d],
     ['Joined', (s) => s.joinedAt.slice(0, 10)],
   ];

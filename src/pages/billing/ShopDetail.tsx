@@ -309,7 +309,7 @@ function Owner({ d }: { d: Detail }) {
 function Activity({ d }: { d: Detail }) {
   const u = d.usage as Record<string, number | boolean>;
   const rows: [string, ReactNode][] = [
-    ['Orders', `${d.shop.orders30d} (${cedis(d.shop.gmv30d)})`],
+    ['Orders', String(d.shop.orders30d)],
     ['Service fees', cedis(d.shop.commission30d)],
     ['WhatsApp messages', String(u.messages30d)],
     ['Quotes sent on WhatsApp', String(u.quotes30d)],
