@@ -151,7 +151,7 @@ function OverviewBody({ o }: { o: Overview }) {
           empty="Every active shop is paying."
           right={(s) => (
             <span className="tabular-nums">
-              {s.orders30d} orders, {cedis(s.gmv30d)}
+              {s.orders30d} {s.orders30d === 1 ? 'order' : 'orders'}, {s.messages30d} messages
             </span>
           )}
           explain="Orders or WhatsApp messages in the last 30 days, but no payment and no service fee."
