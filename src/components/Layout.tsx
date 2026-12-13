@@ -102,7 +102,7 @@ const groups: NavGroup[] = [
     icon: ShieldCheck,
     items: [
       { name: 'Service fee', path: '/commission', icon: HandCoins },
-      { name: 'Billing & Plans', path: '/billing', icon: CreditCard },
+      { name: 'Billing', path: '/billing', icon: CreditCard },
       { name: 'Reports', path: '/reports', icon: BarChart3 },
       { name: 'Activity Logs', path: '/activity-logs', icon: History },
       { name: 'Roles & Permissions', path: '/roles', icon: ShieldCheck },
@@ -188,8 +188,14 @@ export const Layout = ({ children }: LayoutProps) => {
     navigate('/login');
   };
 
+  // The item whose path is the longest match for the page (so /billing/shops/… lights up Billing)
+  const activePath = [...topLevel, ...groups.flatMap((g) => g.items)]
+    .map((i) => i.path)
+    .filter((p) => location.pathname === p || location.pathname.startsWith(`${p}/`))
+    .sort((a, b) => b.length - a.length)[0];
+
   const renderLink = (item: NavItem, nested = false) => {
-    const isActive = location.pathname === item.path;
+    const isActive = item.path === activePath;
     const Icon = item.icon;
     const badgeCount = badgeFor(item.path);
     return (
