@@ -22,7 +22,13 @@ import { QuotationQueue } from "./pages/QuotationQueue";
 import { Services } from "./pages/Services";
 import { ProductPricing } from "./pages/ProductPricing";
 import { PricingMigration } from "./pages/PricingMigration";
-import { Billing } from "./pages/Billing";
+import { BillingOverview } from "./pages/billing/Overview";
+import { BillingShops } from "./pages/billing/Shops";
+import { BillingShopDetail } from "./pages/billing/ShopDetail";
+import { BillingPlans } from "./pages/billing/Plans";
+import { BillingUsage } from "./pages/billing/Usage";
+import { BillingActivity } from "./pages/billing/Activity";
+import { BillingSettingsPage } from "./pages/billing/Settings";
 import { Commission } from "./pages/Commission";
 import { Reports } from "./pages/Reports";
 import { WhatsApp } from "./pages/WhatsApp";
@@ -59,7 +65,13 @@ const protectedRoutes = [
   { path: "/services", element: <Services /> },
   { path: "/pricing", element: <ProductPricing /> },
   { path: "/pricing/migration", element: <PricingMigration /> },
-  { path: "/billing", element: <Billing /> },
+  { path: "/billing", element: <BillingOverview /> },
+  { path: "/billing/shops", element: <BillingShops /> },
+  { path: "/billing/shops/:id", element: <BillingShopDetail /> },
+  { path: "/billing/plans", element: <BillingPlans /> },
+  { path: "/billing/usage", element: <BillingUsage /> },
+  { path: "/billing/activity", element: <BillingActivity /> },
+  { path: "/billing/settings", element: <BillingSettingsPage /> },
   { path: "/commission", element: <Commission /> },
   { path: "/reports", element: <Reports /> },
   { path: "/whatsapp", element: <WhatsApp /> },

@@ -9,7 +9,6 @@ export * from './clerkService';
 export * from './clientService';
 export * from './supportService';
 export * from './branchService';
-export * from './billingService';
 export * from './orderService';
 export * from './marketplaceService';
 export * from './activityLogService';
