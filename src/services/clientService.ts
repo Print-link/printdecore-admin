@@ -1,4 +1,5 @@
 import api from '../config/api';
+import { pageOf } from '../utils/pageOf';
 import type { Client } from '../types';
 
 // The backend's raw customer row — mapped into the dashboard's `Client` shape below.
@@ -31,11 +32,17 @@ const toClient = (c: BackendCustomer): Client => ({
 export const clientService = {
   getAll: async (params?: { isActive?: boolean; page?: number; limit?: number; search?: string }) => {
     const response = await api.get<{ success: boolean; data: BackendCustomer[]; count: number }>('/customers', { params });
+    const clients = (response.data.data || []).map(toClient);
+    // A server that ignores the page sends everyone: cut the page out here
+    if (params?.limit && clients.length > params.limit) {
+      const { rows, pagination } = pageOf(clients, params, (c) => [c.fullName, c.email, c.phoneNumber]);
+      return { clients: rows, pagination };
+    }
     return {
-      clients: (response.data.data || []).map(toClient),
+      clients,
       pagination: {
         currentPage: params?.page || 1,
-        totalPages: 1,
+        totalPages: Math.max(1, Math.ceil(response.data.count / (params?.limit || 10))),
         totalItems: response.data.count,
         itemsPerPage: params?.limit || 10
       }

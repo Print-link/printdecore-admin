@@ -10,6 +10,7 @@ import {
   subCategoryService,
 } from '../services/superAdminService';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { BranchDiscounts } from '../components/branch/BranchDiscounts';
 import { VendorModeCard } from '../components/branch/VendorModeCard';
 import { Layout } from '../components/Layout';
 import { Modal } from '../components/Modal';
@@ -42,7 +43,7 @@ export const BranchDetail = () => {
   return (
     <Layout>
       <div>
-        <button onClick={() => navigate('/branches')} className="flex items-center gap-1 text-sm font-medium text-brand-hover hover:opacity-70 mb-3">
+        <button onClick={() => navigate('/branches')} className="tap flex items-center gap-1 text-sm font-medium text-brand-hover hover:opacity-70 mb-3">
           <ArrowLeft className="w-4 h-4" /> Branches
         </button>
 
@@ -72,7 +73,7 @@ export const BranchDetail = () => {
                 <Can permission="branches.manage" branchId={branchId}>
                 <button
                   onClick={() => navigate(`/branches/${branchId}/edit`)}
-                  className="p-1.5 rounded-full bg-white/90 text-ios-label hover:bg-white backdrop-blur"
+                  className="tap p-1.5 rounded-full bg-white/90 text-ios-label hover:bg-white backdrop-blur"
                   aria-label="Edit branch"
                 >
                   <Pencil className="w-3.5 h-3.5" />
@@ -134,6 +135,10 @@ export const BranchDetail = () => {
             )}
 
             <VendorModeCard branchId={branchId} />
+
+            <Can permission={['discounts.manage', 'payments.payout']} branchId={branchId}>
+              <BranchDiscounts branchId={branchId} />
+            </Can>
 
             <ListGroup title="Store Info">
               <ListRow leading={<Mail className="w-5 h-5 text-brand-hover" />} title="Email" trailing={<span className="text-sm text-ios-secondary-label">{branch.email || '-'}</span>} />
@@ -241,7 +246,7 @@ function BranchServices({ branchId }: { branchId: string }) {
               </div>
               <button
                 onClick={(e) => { e.stopPropagation(); if (!s.isPrimary) setPrimaryMutation.mutate(s.id); }}
-                className={`p-1.5 rounded-full shrink-0 ${s.isPrimary ? 'text-ios-orange' : 'text-ios-gray hover:bg-ios-gray6'}`}
+                className={`tap p-1.5 rounded-full shrink-0 ${s.isPrimary ? 'text-ios-orange' : 'text-ios-gray hover:bg-ios-gray6'}`}
                 title={s.isPrimary ? 'Primary service for this branch' : 'Set as primary (shown on the mobile Home screen)'}
                 type="button"
               >
@@ -250,7 +255,7 @@ function BranchServices({ branchId }: { branchId: string }) {
               <div className="relative shrink-0" onClick={(e) => e.stopPropagation()}>
                 <button
                   onClick={() => setOpenMenuId(openMenuId === s.id ? null : s.id)}
-                  className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
+                  className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
                   type="button"
                   aria-label="More actions"
                 >
@@ -260,7 +265,7 @@ function BranchServices({ branchId }: { branchId: string }) {
                   <div className="absolute right-0 mt-1 w-32 bg-white rounded-ios shadow-ios border border-ios-gray5 py-1 z-10">
                     <button
                       onClick={() => { if (confirm(`Unlink "${s.serviceTemplate?.name || s.serviceName}" from this branch?`)) deleteMutation.mutate(s.id); setOpenMenuId(null); }}
-                      className="w-full text-left px-3 py-1.5 text-sm text-ios-red hover:bg-ios-red/10"
+                      className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-red hover:bg-ios-red/10"
                     >
                       Unlink
                     </button>

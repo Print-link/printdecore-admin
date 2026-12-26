@@ -83,7 +83,7 @@ export function ChangePlanModal({ d, onClose, onDone }: Props) {
         </div>
 
         {mode !== 'payg' && (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <FormField label="Plan">
               <select value={planSlug} onChange={(e) => setPlanSlug(e.target.value)} className={iosInputCls}>
                 {paidPlans.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
@@ -191,7 +191,7 @@ export function RecordPaymentModal({ d, onClose, onDone }: Props) {
         <p className="text-sm text-ios-secondary-label">
           For a payment taken outside Paystack. The shop goes on this plan (or stays on it) and its paid period moves on.
         </p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormField label="Plan">
             <select value={planSlug} onChange={(e) => setPlanSlug(e.target.value)} className={iosInputCls}>
               {paidPlans.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
@@ -277,7 +277,7 @@ export function OverridesModal({ d, onClose, onDone }: Props) {
         <p className="text-sm text-ios-secondary-label">
           Change one shop's limits or features without changing its plan. Leave a field empty to use the plan's value. They apply whatever plan the shop is on, until you remove them.
         </p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {d.overrides.limitKeys.map((k) => (
             <FormField key={k} label={`${overrideLabel(k)} (plan: ${planValue(k)})`}>
               <input

@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
+import { useDebounced } from '../hooks/useDebounced';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { MoreVertical, Store, MapPin, Phone, Mail, Crown } from 'lucide-react';
-import { branchService } from '../services/superAdminService';
+import { allBranchesQuery, branchService, pageBranches } from '../services/superAdminService';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { Layout } from '../components/Layout';
 import { Pagination } from '../components/Pagination';
@@ -35,9 +36,11 @@ export const Branches = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside, true);
   }, [openDropdownId]);
 
+  // The server sends every branch, so ask once and search or turn pages without asking again
+  const term = useDebounced(search, 150);
   const { data, isLoading } = useQuery({
-    queryKey: ['branches', page, search],
-    queryFn: () => branchService.getAll({ page, limit: 10, search: search || undefined }),
+    ...allBranchesQuery,
+    select: (branches) => pageBranches(branches, { page, limit: 10, search: term }),
   });
 
   const deleteMutation = useMutation({
@@ -98,13 +101,13 @@ export const Branches = () => {
 
                         <Can permission="branches.manage" branchId={branch.id}>
                         <div
-                          className="absolute top-2 right-2 relative"
+                          className="absolute top-2 right-2"
                           ref={(el) => { dropdownRefs.current[branch.id] = el; }}
                           onClick={(e) => e.stopPropagation()}
                         >
                           <button
                             onClick={() => setOpenDropdownId(openDropdownId === branch.id ? null : branch.id)}
-                            className="p-1.5 rounded-full bg-black/35 text-white hover:bg-black/50 backdrop-blur"
+                            className="tap p-1.5 rounded-full bg-black/35 text-white hover:bg-black/50 backdrop-blur"
                             type="button"
                             aria-label="More actions"
                           >
@@ -112,8 +115,8 @@ export const Branches = () => {
                           </button>
                           {openDropdownId === branch.id && (
                             <div className="absolute right-0 mt-1 w-36 bg-white rounded-ios shadow-ios border border-ios-gray5 py-1 z-10">
-                              <button onClick={() => navigate(`/branches/${branch.id}/edit`)} className="w-full text-left px-3 py-1.5 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
-                              <button onClick={() => { if (window.confirm('Delete this branch?')) deleteMutation.mutate(branch.id); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-red hover:bg-ios-red/10">Delete</button>
+                              <button onClick={() => navigate(`/branches/${branch.id}/edit`)} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
+                              <button onClick={() => { if (window.confirm('Delete this branch?')) deleteMutation.mutate(branch.id); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-red hover:bg-ios-red/10">Delete</button>
                             </div>
                           )}
                         </div>
@@ -129,8 +132,8 @@ export const Branches = () => {
 
                       {/* Storefront info */}
                       <div className="p-4">
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-semibold text-ios-label truncate">{branch.name}</h3>
+                        <div className="flex items-start justify-between gap-2 max-sm:flex-wrap">
+                          <h3 className="font-semibold text-ios-label truncate max-sm:w-full max-sm:whitespace-normal">{branch.name}</h3>
                           <Badge variant={isActive ? 'success' : 'neutral'}>{branch.status || 'Active'}</Badge>
                           {branch.fulfilmentMode === 'self_managed' && (
                             <Badge variant={branch.marketplaceListed && branch.acceptingOrders !== false ? 'success' : 'warning'}>

@@ -5,7 +5,7 @@ import type { AttributeDef, PricingUnit } from '../../services/pricingV2Service'
 export const inputCls =
   'w-full px-3 py-2 bg-ios-gray6 rounded-ios text-sm text-ios-label placeholder:text-ios-gray focus:outline-none focus:ring-2 focus:ring-brand-hover disabled:opacity-50';
 export const smallInputCls =
-  'px-2 py-1.5 bg-ios-gray6 rounded-lg text-sm text-ios-label placeholder:text-ios-gray focus:outline-none focus:ring-2 focus:ring-brand-hover';
+  'max-w-full px-2 py-1.5 bg-ios-gray6 rounded-lg text-sm text-ios-label placeholder:text-ios-gray focus:outline-none focus:ring-2 focus:ring-brand-hover';
 
 /** A ? icon that explains a field; opens on hover, tap or keyboard focus */
 export const InfoTip = ({ children, label = 'More info', align = 'center' }: { children: ReactNode; label?: string; align?: 'center' | 'start' | 'end' }) => {
@@ -24,13 +24,13 @@ export const InfoTip = ({ children, label = 'More info', align = 'center' }: { c
         onBlur={() => setOpen(false)}
         onClick={() => setOpen((v) => !v)}
         onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
-        className="text-ios-gray hover:text-ios-secondary-label cursor-help rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-hover"
+        className="tap text-ios-gray hover:text-ios-secondary-label cursor-help rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-hover"
       >
         <HelpCircle className="w-3.5 h-3.5" />
       </button>
       {open && (
         <span id={id} role="tooltip"
-          className={`absolute z-50 bottom-full ${position} mb-2 w-64 p-2.5 rounded-lg shadow-lg border border-ios-gray5 bg-white text-xs font-normal leading-relaxed text-ios-label text-left whitespace-normal`}>
+          className={`absolute z-50 bottom-full ${position} mb-2 w-64 max-sm:w-52 p-2.5 rounded-lg shadow-lg border border-ios-gray5 bg-white text-xs font-normal leading-relaxed text-ios-label text-left whitespace-normal`}>
           {children}
         </span>
       )}
@@ -48,7 +48,7 @@ export const Label = ({ children, hint, tip, tipAlign }: { children: ReactNode; 
 
 export const Section = ({ title, subtitle, children, actions }: { title: string; subtitle?: ReactNode; children: ReactNode; actions?: ReactNode }) => (
   <section className="mb-6">
-    <div className="flex items-start justify-between gap-3 mb-2">
+    <div className="flex items-start justify-between gap-3 mb-2 max-sm:flex-wrap">
       <div>
         <h3 className="text-sm font-semibold text-ios-label">{title}</h3>
         {subtitle && <p className="text-xs text-ios-secondary-label mt-0.5">{subtitle}</p>}

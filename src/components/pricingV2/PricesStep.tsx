@@ -189,7 +189,7 @@ export function PricesStep({
                   <input type="number" min="0" step="0.01" className={`${smallInputCls} w-24`} value={e.unitPrice}
                     onChange={(ev) => setEntry(i, { ...e, unitPrice: parseNum(ev.target.value) ?? 0 })} />
                 </div>
-                <button type="button" className="p-1.5 rounded hover:bg-ios-red/10 text-ios-red ml-auto" aria-label="Remove price"
+                <button type="button" className="tap p-1.5 rounded hover:bg-ios-red/10 text-ios-red ml-auto" aria-label="Remove price"
                   onClick={() => { setEntries(entries.filter((_, j) => j !== i)); setBreakText(breakText.filter((_, j) => j !== i)); touch(); }}>
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -255,7 +255,7 @@ export function PricesStep({
               </select>
               <input className={`${smallInputCls} flex-1 min-w-[120px]`} placeholder="Label on the quote (optional)" value={m.label ?? ''}
                 onChange={(ev) => setModifier(i, { ...m, label: ev.target.value || undefined })} />
-              <button type="button" className="p-1 rounded hover:bg-ios-red/10 text-ios-red" aria-label="Remove add-on"
+              <button type="button" className="tap p-1 max-md:p-2 rounded hover:bg-ios-red/10 text-ios-red" aria-label="Remove add-on"
                 onClick={() => { setModifiers(modifiers.filter((_, j) => j !== i)); touch(); }}>
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -266,8 +266,8 @@ export function PricesStep({
 
       <CsvImport productId={productId} versionId={draftVersionId} def={def} dirty={dirty} />
 
-      <div className="sticky bottom-0 bg-white pt-3 pb-1 border-t border-ios-gray5 flex items-center gap-3">
-        <div className="flex-1"><Problems message={error?.message} problems={error?.problems} /></div>
+      <div className="sticky bottom-0 bg-white pt-3 pb-1 max-md:pb-[max(0.25rem,env(safe-area-inset-bottom))] border-t border-ios-gray5 flex max-md:flex-wrap items-center max-md:justify-end gap-3">
+        <div className="flex-1 max-md:empty:hidden max-md:basis-full"><Problems message={error?.message} problems={error?.problems} /></div>
         {dirty && <span className="text-xs text-ios-orange">Unsaved changes</span>}
         <Button onClick={save} disabled={saving || !dirty}>{saving ? 'Saving…' : 'Save draft prices'}</Button>
       </div>
@@ -314,8 +314,8 @@ function CsvImport({ productId, versionId, def, dirty }: { productId: string; ve
         value={csv}
         onChange={(e) => { setCsv(e.target.value); setDiff(null); }}
       />
-      <div className="flex items-center gap-2 mt-2">
-        <label className="inline-flex items-center gap-1.5 text-xs font-medium text-ios-label px-3 py-1.5 rounded-lg bg-ios-gray6 hover:bg-ios-gray5 cursor-pointer">
+      <div className="flex items-center max-md:flex-wrap gap-2 mt-2">
+        <label className="inline-flex items-center gap-1.5 text-xs font-medium text-ios-label px-3 py-1.5 max-md:py-3 rounded-lg bg-ios-gray6 hover:bg-ios-gray5 cursor-pointer">
           <Upload className="w-3.5 h-3.5" /> Choose file
           <input type="file" accept=".csv,text/csv" className="hidden"
             onChange={async (e) => { const f = e.target.files?.[0]; if (f) { setCsv(await f.text()); setDiff(null); } }} />

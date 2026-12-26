@@ -12,6 +12,7 @@ export type AdminPermission =
   | 'custom_requests.manage'
   | 'payments.view'
   | 'payments.refund'
+  | 'payments.payout'
   | 'catalog.manage'
   | 'discounts.manage'
   | 'marketplace.manage'

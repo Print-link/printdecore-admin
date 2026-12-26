@@ -209,6 +209,9 @@ export interface Order {
   managerId: string;
   status: OrderStatus;
   totalPrice: number;
+  /** totalPrice less any discount */
+  amountDue?: number;
+  discount?: { code: string; amount: number };
   currency?: string;
   paymentReference?: string;
   commissionAmount?: number;

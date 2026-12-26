@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { Layout } from '../components/Layout';
 import { LoadingSpinner } from '../components/LoadingSpinner';
-import { branchService, locationService, managerService } from '../services/superAdminService';
+import { branchService, locationService, allManagersQuery } from '../services/superAdminService';
 import { useBranchForm } from '../hooks/useBranchForm';
 import { useBranchImage } from '../hooks/useBranchImage';
 import { BranchFormHeader } from '../components/branchForm/BranchFormHeader';
@@ -32,11 +32,7 @@ export const BranchEdit = () => {
     queryFn: () => branchService.getById(branchId),
   });
 
-  const { data: managersData } = useQuery({
-    queryKey: ['managers'],
-    queryFn: () => managerService.getAll({ limit: 100 }),
-  });
-  const managers = managersData?.managers || [];
+  const { data: managers = [] } = useQuery(allManagersQuery);
 
   return (
     <Layout>

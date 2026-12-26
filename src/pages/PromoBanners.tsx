@@ -130,21 +130,21 @@ export const PromoBanners = () => {
                 }
                 trailing={
                   <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-                    <button type="button" aria-label="Move up" disabled={i === 0 || reorder.isPending} onClick={() => move(i, -1)} className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6 disabled:opacity-30">
+                    <button type="button" aria-label="Move up" disabled={i === 0 || reorder.isPending} onClick={() => move(i, -1)} className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6 disabled:opacity-30">
                       <ArrowUp className="w-4 h-4" />
                     </button>
-                    <button type="button" aria-label="Move down" disabled={i === banners.length - 1 || reorder.isPending} onClick={() => move(i, 1)} className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6 disabled:opacity-30">
+                    <button type="button" aria-label="Move down" disabled={i === banners.length - 1 || reorder.isPending} onClick={() => move(i, 1)} className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6 disabled:opacity-30">
                       <ArrowDown className="w-4 h-4" />
                     </button>
                     <Switch checked={b.isActive} disabled={toggle.isPending} onChange={() => toggle.mutate(b)} />
-                    <button type="button" aria-label="Edit" onClick={() => setEditing(b)} className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6">
+                    <button type="button" aria-label="Edit" onClick={() => setEditing(b)} className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6">
                       <Pencil className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
                       aria-label="Delete"
                       onClick={() => window.confirm(`Delete "${b.headline}"? Customers stop seeing it straight away.`) && remove.mutate(b.id)}
-                      className="p-1.5 rounded-full text-ios-red hover:bg-ios-red/10"
+                      className="tap p-1.5 rounded-full text-ios-red hover:bg-ios-red/10"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -248,7 +248,7 @@ function BannerForm({ banner, onDone, onCancel }: { banner: PromoBanner | null; 
             <ImagePlus className="w-4 h-4" /> {uploading ? 'Uploading…' : 'Upload'}
           </Button>
           {form.imageUrl && (
-            <button type="button" aria-label="Remove image" onClick={() => set('imageUrl', '')} className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6">
+            <button type="button" aria-label="Remove image" onClick={() => set('imageUrl', '')} className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6">
               <X className="w-4 h-4" />
             </button>
           )}
@@ -263,11 +263,11 @@ function BannerForm({ banner, onDone, onCancel }: { banner: PromoBanner | null; 
               type="button"
               aria-label={`Use ${c}`}
               onClick={() => set('backgroundColor', c)}
-              className={`w-7 h-7 rounded-full ring-offset-2 ${form.backgroundColor.toUpperCase() === c ? 'ring-2 ring-brand-hover' : ''}`}
+              className={`w-7 h-7 max-md:w-9 max-md:h-9 rounded-full ring-offset-2 ${form.backgroundColor.toUpperCase() === c ? 'ring-2 ring-brand-hover' : ''}`}
               style={{ backgroundColor: c }}
             />
           ))}
-          <input type="color" aria-label="Pick a colour" value={form.backgroundColor} onChange={(e) => set('backgroundColor', e.target.value.toUpperCase())} className="w-9 h-7 rounded cursor-pointer bg-transparent" />
+          <input type="color" aria-label="Pick a colour" value={form.backgroundColor} onChange={(e) => set('backgroundColor', e.target.value.toUpperCase())} className="w-9 h-7 max-md:h-9 rounded cursor-pointer bg-transparent" />
           <span className="text-xs text-ios-secondary-label font-mono">{form.backgroundColor}</span>
         </div>
       </FormField>
@@ -277,7 +277,7 @@ function BannerForm({ banner, onDone, onCancel }: { banner: PromoBanner | null; 
         <p className="mt-1 text-xs text-ios-secondary-label">An app page such as /home/shops, /home/shops/&lt;shop id&gt; or /home/category/&lt;id&gt;, or a full https:// link.</p>
       </FormField>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <FormField label="Starts (optional)">
           <input type="datetime-local" value={toLocalInput(form.startsAt)} onChange={(e) => set('startsAt', fromLocalInput(e.target.value))} className={iosInputCls} />
         </FormField>

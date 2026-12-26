@@ -14,7 +14,7 @@ interface BranchFormStepperProps {
 export function BranchFormStepper({ steps, currentStep }: BranchFormStepperProps) {
   return (
     <div className="mb-8">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center max-sm:items-start justify-between">
         {steps.map((step, index) => (
           <div key={step.id} className="flex items-center flex-1">
             <div className="flex flex-col items-center flex-1">
@@ -32,7 +32,7 @@ export function BranchFormStepper({ steps, currentStep }: BranchFormStepperProps
               <p className="text-xs mt-2 text-center text-ios-secondary-label">{step.title}</p>
             </div>
             {index < steps.length - 1 && (
-              <div className={`flex-1 h-0.5 mx-2 ${currentStep > step.id ? 'bg-ios-green' : 'bg-ios-gray5'}`} />
+              <div className={`flex-1 h-0.5 mx-2 max-sm:hidden ${currentStep > step.id ? 'bg-ios-green' : 'bg-ios-gray5'}`} />
             )}
           </div>
         ))}

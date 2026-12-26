@@ -87,7 +87,7 @@ export const PrinterListings = () => {
   return (
     <Layout>
       <div>
-        <button onClick={() => navigate('/printer-sales')} className="flex items-center gap-1 text-sm font-medium text-brand-hover hover:opacity-70 mb-3">
+        <button onClick={() => navigate('/printer-sales')} className="tap flex items-center gap-1 text-sm font-medium text-brand-hover hover:opacity-70 mb-3">
           <ArrowLeft className="w-4 h-4" /> Orders
         </button>
         <PageHeader
@@ -122,7 +122,7 @@ export const PrinterListings = () => {
                   <div className="absolute top-2 right-2" ref={(el) => { dropdownRefs.current[listing.id] = el; }}>
                     <button
                       onClick={() => setOpenMenuId(openMenuId === listing.id ? null : listing.id)}
-                      className="p-1.5 rounded-full bg-black/35 text-white hover:bg-black/50 backdrop-blur"
+                      className="tap p-1.5 rounded-full bg-black/35 text-white hover:bg-black/50 backdrop-blur"
                       type="button"
                       aria-label="More actions"
                     >
@@ -130,10 +130,10 @@ export const PrinterListings = () => {
                     </button>
                     {openMenuId === listing.id && (
                       <div className="absolute right-0 mt-1 w-36 bg-white rounded-ios shadow-ios border border-ios-gray5 py-1 z-10">
-                        <button onClick={() => openEdit(listing)} className="w-full text-left px-3 py-1.5 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
+                        <button onClick={() => openEdit(listing)} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
                         <button
                           onClick={() => { if (window.confirm(`Delete "${listing.name}"?`)) deleteMutation.mutate(listing.id); setOpenMenuId(null); }}
-                          className="w-full text-left px-3 py-1.5 text-sm text-ios-red hover:bg-ios-red/10"
+                          className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-red hover:bg-ios-red/10"
                         >
                           Delete
                         </button>

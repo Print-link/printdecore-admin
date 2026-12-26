@@ -6,7 +6,7 @@ import { FileText, MessageSquare } from 'lucide-react';
 import {
   quotationService,
   orderService,
-  branchService,
+  allBranchesQuery,
   printRequestService,
   type Quotation,
 } from '../services/superAdminService';
@@ -80,8 +80,7 @@ export const QuotationQueue = () => {
   const canReassign = can('orders.assign', reviewBranch);
 
   const { data: branches } = useQuery({
-    queryKey: ['branches', 'for-reassignment'],
-    queryFn: () => branchService.getAll({ limit: 500 }),
+    ...allBranchesQuery,
     enabled: !!reviewing && canReassign,
   });
 
@@ -226,15 +225,15 @@ export const QuotationQueue = () => {
               {order && canReassign && (
                 <div className="border border-ios-gray5 rounded-ios p-4 space-y-2 bg-ios-gray6">
                   <FormField label="Reassign production partner">
-                    <div className="flex gap-2">
+                    <div className="flex gap-2 max-sm:flex-col">
                       <select
                         value={branchDraft}
                         onChange={(e) => setBranchDraft(e.target.value)}
                         className={`flex-1 ${iosInputCls}`}
                       >
                         <option value="">Keep {order.branchName || 'current partner'}</option>
-                        {branches?.branches
-                          .filter((b) => b.id !== order.branchId)
+                        {branches
+                          ?.filter((b) => b.id !== order.branchId)
                           .map((b) => (
                             <option key={b.id} value={b.id}>{b.name}</option>
                           ))}
@@ -268,8 +267,8 @@ export const QuotationQueue = () => {
 };
 
 const Field = ({ label, value }: { label: string; value: string }) => (
-  <div>
+  <div className="min-w-0">
     <p className="text-xs font-medium text-ios-secondary-label">{label}</p>
-    <p className="text-sm text-ios-label">{value}</p>
+    <p className="text-sm text-ios-label wrap-anywhere">{value}</p>
   </div>
 );

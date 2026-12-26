@@ -43,7 +43,7 @@ export const BillingPlans = () => {
         <div className="space-y-5">
           <Panel>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px] text-sm">
+              <table className="table-cards w-full xl:min-w-[760px] text-sm">
                 <thead>
                   <tr className="border-b border-ios-gray5 text-left text-xs text-ios-secondary-label">
                     <th className="px-5 py-2.5 font-medium">Plan</th>
@@ -62,16 +62,16 @@ export const BillingPlans = () => {
                         <span className="block font-medium text-ios-label">{p.name}</span>
                         <span className="block text-xs text-ios-secondary-label">{p.tagline}</span>
                       </td>
-                      <td className="px-3 py-3 text-right tabular-nums text-ios-label">{ghs(p.priceMonthly)}</td>
-                      <td className="px-3 py-3 text-right tabular-nums text-ios-label">{ghs(p.priceYearly)}</td>
-                      <td className="px-3 py-3 text-right tabular-nums text-ios-label">
+                      <td data-label="Monthly" className="px-3 py-3 text-right tabular-nums text-ios-label">{ghs(p.priceMonthly)}</td>
+                      <td data-label="Yearly" className="px-3 py-3 text-right tabular-nums text-ios-label">{ghs(p.priceYearly)}</td>
+                      <td data-label="Founding, monthly" className="px-3 py-3 text-right tabular-nums text-ios-label">
                         {p.foundingPriceMonthly != null ? ghs(p.foundingPriceMonthly) : p.foundingCommissionRate != null ? `${p.foundingCommissionRate}%` : '—'}
                       </td>
-                      <td className="px-3 py-3 text-right tabular-nums text-ios-label">{p.commissionRate}%</td>
-                      <td className="px-3 py-3 text-ios-secondary-label">{p.isSelfServe ? 'Shops choose it' : 'Agreed per shop'}</td>
-                      <td className="px-5 py-3 text-right">
+                      <td data-label="Fee per order" className="px-3 py-3 text-right tabular-nums text-ios-label">{p.commissionRate}%</td>
+                      <td data-label="Sign-up" className="px-3 py-3 text-ios-secondary-label">{p.isSelfServe ? 'Shops choose it' : 'Agreed per shop'}</td>
+                      <td className="card-action px-5 py-3 text-right">
                         <Can permission="finance.manage">
-                          <button onClick={() => setEditing(p)} className="text-sm font-medium text-ios-label hover:underline">Edit</button>
+                          <button onClick={() => setEditing(p)} className="tap text-sm font-medium text-ios-label hover:underline max-md:min-h-11 max-md:px-3">Edit</button>
                         </Can>
                       </td>
                     </tr>
@@ -83,7 +83,7 @@ export const BillingPlans = () => {
 
           <Panel title="Limits and features">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px] text-sm">
+              <table className="table-cards w-full xl:min-w-[760px] text-sm">
                 <thead>
                   <tr className="border-b border-ios-gray5 text-left text-xs text-ios-secondary-label">
                     <th className="px-5 py-2.5 font-medium" />
@@ -93,15 +93,15 @@ export const BillingPlans = () => {
                 <tbody>
                   {LIMITS.map(([k, label]) => (
                     <tr key={k} className="border-b border-ios-gray5">
-                      <td className="px-5 py-2 text-ios-label">{label}</td>
-                      {plans.map((p) => <td key={p.id} className="px-3 py-2 text-right tabular-nums text-ios-label">{limitText(p[k] as number | null)}</td>)}
+                      <td className="px-5 py-2 text-ios-label max-md:font-medium">{label}</td>
+                      {plans.map((p) => <td key={p.id} data-label={p.name} className="px-3 py-2 text-right tabular-nums text-ios-label">{limitText(p[k] as number | null)}</td>)}
                     </tr>
                   ))}
                   {FEATURES.map(([k, label]) => (
                     <tr key={k} className="border-b border-ios-gray5 last:border-0">
-                      <td className="px-5 py-2 text-ios-label">{label}</td>
+                      <td className="px-5 py-2 text-ios-label max-md:font-medium">{label}</td>
                       {plans.map((p) => (
-                        <td key={p.id} className={`px-3 py-2 text-right ${p[k] ? 'text-ios-label' : 'text-ios-gray'}`}>{p[k] ? 'Yes' : 'No'}</td>
+                        <td key={p.id} data-label={p.name} className={`px-3 py-2 text-right ${p[k] ? 'text-ios-label' : 'text-ios-gray'}`}>{p[k] ? 'Yes' : 'No'}</td>
                       ))}
                     </tr>
                   ))}

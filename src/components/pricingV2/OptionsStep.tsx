@@ -120,9 +120,9 @@ function AttributeCard({
 
   return (
     <div className="rounded-ios border border-ios-gray5">
-      <div className="flex items-center gap-2 px-3 py-2.5 border-b border-ios-gray5 bg-ios-gray6 rounded-t-ios">
+      <div className="flex items-center max-md:flex-wrap gap-2 px-3 py-2.5 border-b border-ios-gray5 bg-ios-gray6 rounded-t-ios">
         <input
-          className={`${smallInputCls} flex-1 font-medium bg-white`}
+          className={`${smallInputCls} flex-1 max-md:basis-full font-medium bg-white`}
           placeholder="Name, e.g. Paper"
           value={attr.name}
           onChange={(e) => {
@@ -133,7 +133,7 @@ function AttributeCard({
           }}
         />
         <input
-          className={`${smallInputCls} w-32 font-mono text-xs bg-white`}
+          className={`${smallInputCls} w-32 max-md:flex-1 max-md:min-w-28 font-mono text-xs bg-white`}
           value={attr.key}
           disabled={keyLocked || isSize}
           title="Key — orders and price lists refer to it"
@@ -154,14 +154,14 @@ function AttributeCard({
         <label className="flex items-center gap-1.5 text-xs text-ios-secondary-label">
           <Switch checked={attr.required} onChange={() => onChange({ ...attr, required: !attr.required })} /> Required
         </label>
-        <button type="button" className="p-1 rounded hover:bg-ios-gray5" onClick={onUp} aria-label="Move up"><ArrowUp className="w-3.5 h-3.5" /></button>
-        <button type="button" className="p-1 rounded hover:bg-ios-gray5" onClick={onDown} aria-label="Move down"><ArrowDown className="w-3.5 h-3.5" /></button>
-        <button type="button" className="p-1 rounded hover:bg-ios-red/10 text-ios-red" onClick={onRemove} aria-label="Remove choice"><Trash2 className="w-4 h-4" /></button>
+        <button type="button" className="tap p-1 max-md:p-2 rounded hover:bg-ios-gray5" onClick={onUp} aria-label="Move up"><ArrowUp className="w-3.5 h-3.5" /></button>
+        <button type="button" className="tap p-1 max-md:p-2 rounded hover:bg-ios-gray5" onClick={onDown} aria-label="Move down"><ArrowDown className="w-3.5 h-3.5" /></button>
+        <button type="button" className="tap p-1 max-md:p-2 rounded hover:bg-ios-red/10 text-ios-red" onClick={onRemove} aria-label="Remove choice"><Trash2 className="w-4 h-4" /></button>
       </div>
       {isSize && <p className="px-3 pt-2 text-xs text-ios-secondary-label">These are the product’s sizes — edit their dimensions in the Sizes step.</p>}
       <div className="divide-y divide-ios-gray5">
         {attr.options.map((o, j) => (
-          <div key={j} className="flex items-center gap-2 px-3 py-2">
+          <div key={j} className="flex items-center max-md:flex-wrap gap-2 px-3 py-2">
             <input
               type={attr.selection === 'one' ? 'radio' : 'checkbox'}
               checked={attr.defaultOptionKeys.includes(o.key)}
@@ -169,7 +169,7 @@ function AttributeCard({
               title="Selected by default"
             />
             <input
-              className={`${smallInputCls} flex-1`}
+              className={`${smallInputCls} flex-1 max-md:basis-[70%]`}
               placeholder="Option name"
               value={o.name}
               onChange={(e) => {
@@ -179,7 +179,7 @@ function AttributeCard({
               }}
             />
             <input
-              className={`${smallInputCls} w-32 font-mono text-xs`}
+              className={`${smallInputCls} w-32 max-md:flex-1 max-md:min-w-28 font-mono text-xs`}
               value={o.key}
               disabled={keyLocked}
               onChange={(e) => setOption(j, { ...o, key: toKey(e.target.value) })}
@@ -202,7 +202,7 @@ function AttributeCard({
             </select>
             <button
               type="button"
-              className="p-1 rounded hover:bg-ios-red/10 text-ios-red"
+              className="tap p-1 max-md:p-2 rounded hover:bg-ios-red/10 text-ios-red"
               onClick={() =>
                 onChange({ ...attr, options: attr.options.filter((_, k) => k !== j), defaultOptionKeys: attr.defaultOptionKeys.filter((k) => k !== o.key) })
               }
@@ -276,7 +276,7 @@ function RulesSection({ def, onChange }: { def: DefinitionInput; onChange: (d: D
                   {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
               )}
-              <button type="button" className="p-1 rounded hover:bg-ios-red/10 text-ios-red ml-auto" onClick={() => onChange({ ...def, rules: def.rules.filter((_, j) => j !== i) })} aria-label="Remove rule">
+              <button type="button" className="tap p-1 max-md:p-2 rounded hover:bg-ios-red/10 text-ios-red ml-auto" onClick={() => onChange({ ...def, rules: def.rules.filter((_, j) => j !== i) })} aria-label="Remove rule">
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             </div>

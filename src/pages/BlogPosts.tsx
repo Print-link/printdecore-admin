@@ -170,7 +170,7 @@ export default function BlogPosts() {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+              className={`px-4 py-1.5 max-md:py-2.5 rounded-full text-sm font-medium transition-colors ${
                 filter === f
                   ? 'bg-brand text-ios-label'
                   : 'bg-ios-gray6 text-ios-secondary-label hover:bg-ios-gray5'
@@ -216,7 +216,7 @@ export default function BlogPosts() {
                 subtitle={`${post.category} · /${post.slug}`}
                 trailing={
                   <>
-                    <Badge variant={post.status === 'published' ? 'success' : 'warning'}>{post.status}</Badge>
+                    <span className="contents max-sm:hidden"><Badge variant={post.status === 'published' ? 'success' : 'warning'}>{post.status}</Badge></span>
                     <Switch checked={post.status === 'published'} onChange={() => togglePublish(post)} />
                     <Button size="sm" variant="ghost" onClick={() => openEdit(post)}>Edit</Button>
                     <Button size="sm" variant="destructive" onClick={() => setDeleteId(post.id)}>Delete</Button>
@@ -235,7 +235,7 @@ export default function BlogPosts() {
           size="large"
         >
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label="Title *">
                 <input
                   type="text"
@@ -282,7 +282,7 @@ export default function BlogPosts() {
               />
             </FormField>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label="Cover Image URL">
                 <input
                   type="text"
@@ -312,7 +312,7 @@ export default function BlogPosts() {
               </FormField>
             </div>
 
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <FormField label="Tags (comma-separated)">
                 <input
                   type="text"

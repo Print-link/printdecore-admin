@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useIsPhone } from '../hooks/useIsPhone';
 import { useQuery } from '@tanstack/react-query';
 import { reportService } from '../services/superAdminService';
 import { LoadingSpinner } from '../components/LoadingSpinner';
@@ -10,7 +11,10 @@ import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from 'recharts';
 
+const shortDay = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
 export const Reports = () => {
+  const phone = useIsPhone();
   const [period, setPeriod] = useState('30d');
   const [branchId] = useState('');
 
@@ -54,8 +58,8 @@ export const Reports = () => {
                 <ResponsiveContainer width="100%" height={300}>
                   <LineChart data={report.dailyTrends}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                    <XAxis dataKey="date" style={{ fontSize: '11px' }} />
-                    <YAxis style={{ fontSize: '11px' }} />
+                    <XAxis dataKey="date" style={{ fontSize: '11px' }} {...(phone && { tickFormatter: shortDay, minTickGap: 24 })} />
+                    <YAxis style={{ fontSize: '11px' }} {...(phone && { width: 40 })} />
                     <Tooltip />
                     <Legend />
                     <Line type="monotone" dataKey="revenue" stroke="#111827" strokeWidth={2} dot={false} />
@@ -70,14 +74,15 @@ export const Reports = () => {
               <Card className="p-5 mb-4">
                 <h3 className="text-sm font-semibold text-ios-label mb-4">Category Performance</h3>
                 <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={report.categoryPerformance}>
+                  <BarChart data={report.categoryPerformance} layout={phone ? 'vertical' : 'horizontal'}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                    <XAxis dataKey="category" style={{ fontSize: '11px' }} />
-                    <YAxis style={{ fontSize: '11px' }} />
+                    {/* On a phone the bars lie down, so every category name has room */}
+                    <XAxis style={{ fontSize: '11px' }} {...(phone ? { type: 'number' as const } : { dataKey: 'category' })} />
+                    <YAxis style={{ fontSize: '11px' }} {...(phone && { type: 'category' as const, dataKey: 'category', width: 92 })} />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="revenue" fill="#111827" radius={[6, 6, 0, 0]} name="Revenue" />
-                    <Bar dataKey="orders" fill="#D1D5DB" radius={[6, 6, 0, 0]} name="Orders" />
+                    <Bar dataKey="revenue" fill="#111827" radius={phone ? [0, 6, 6, 0] : [6, 6, 0, 0]} name="Revenue" />
+                    <Bar dataKey="orders" fill="#D1D5DB" radius={phone ? [0, 6, 6, 0] : [6, 6, 0, 0]} name="Orders" />
                   </BarChart>
                 </ResponsiveContainer>
               </Card>
@@ -89,7 +94,7 @@ export const Reports = () => {
                 <div className="px-5 py-4 border-b border-ios-gray5">
                   <h3 className="text-sm font-semibold text-ios-label">Top Services</h3>
                 </div>
-                <table className="w-full text-sm">
+                <table className="table-cards w-full text-sm">
                   <thead>
                     <tr>
                       <th className="text-left px-4 py-3 font-medium text-ios-secondary-label">#</th>
@@ -101,10 +106,10 @@ export const Reports = () => {
                   <tbody className="divide-y divide-ios-gray5">
                     {report.topServices.map((svc, i) => (
                       <tr key={svc.name} className="hover:bg-ios-gray6">
-                        <td className="px-4 py-3 text-ios-gray">{i + 1}</td>
+                        <td className="max-md:hidden px-4 py-3 text-ios-gray">{i + 1}</td>
                         <td className="px-4 py-3 font-medium text-ios-label">{svc.name}</td>
-                        <td className="px-4 py-3 text-right text-ios-label">GHS {svc.revenue?.toFixed(2)}</td>
-                        <td className="px-4 py-3 text-right text-ios-secondary-label">{svc.orders}</td>
+                        <td data-label="Revenue" className="px-4 py-3 text-right text-ios-label">GHS {svc.revenue?.toFixed(2)}</td>
+                        <td data-label="Orders" className="px-4 py-3 text-right text-ios-secondary-label">{svc.orders}</td>
                       </tr>
                     ))}
                   </tbody>

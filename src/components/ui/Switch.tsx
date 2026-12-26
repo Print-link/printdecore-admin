@@ -13,7 +13,7 @@ export const Switch = ({
     aria-checked={checked}
     disabled={disabled}
     onClick={(e) => { e.stopPropagation(); onChange(); }}
-    className={`relative inline-flex h-[26px] w-[44px] shrink-0 items-center rounded-full transition-colors disabled:opacity-40 ${
+    className={`tap relative inline-flex h-[26px] w-[44px] shrink-0 items-center rounded-full transition-colors disabled:opacity-40 ${
       checked ? 'bg-ios-green' : 'bg-ios-gray5'
     }`}
   >

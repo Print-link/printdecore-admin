@@ -1,30 +1,18 @@
 import api from '../config/api';
+import { queryOptions } from '@tanstack/react-query';
+import { pageOf, type PageQuery } from '../utils/pageOf';
 import type { Branch, BranchDetailResponse } from '../types';
 
+/** One page of the branches, for the Branches list */
+export const pageBranches = (branches: Branch[], query: PageQuery) => {
+  const { rows, pagination } = pageOf(branches, query, (b) => [b.name, b.branchEmailAddress, b.phoneNumber]);
+  return { branches: rows, pagination };
+};
+
 export const branchService = {
-  getAll: async (params?: { page?: number; limit?: number; search?: string }) => {
-    const response = await api.get<{ success: boolean; data: Branch[]; count: number }>('/branches');
-    let branches = response.data.data || [];
-
-    if (params?.search) {
-      const searchLower = params.search.toLowerCase();
-      branches = branches.filter(b =>
-        b.name.toLowerCase().includes(searchLower) ||
-        b.branchEmailAddress?.toLowerCase().includes(searchLower) ||
-        b.phoneNumber?.includes(searchLower)
-      );
-    }
-
-    const totalItems = branches.length;
-    const currentPage = params?.page || 1;
-    const itemsPerPage = params?.limit || 10;
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const paginatedBranches = branches.slice(startIndex, startIndex + itemsPerPage);
-
-    return {
-      branches: paginatedBranches,
-      pagination: { currentPage, totalPages: Math.ceil(totalItems / itemsPerPage), totalItems, itemsPerPage }
-    };
+  all: async () => {
+    const response = await api.get<{ success: boolean; data: Branch[] }>('/branches');
+    return response.data.data || [];
   },
   getById: async (id: string) => {
     const response = await api.get<{ success: boolean; data: BranchDetailResponse }>(`/branches/${id}`);
@@ -47,6 +35,9 @@ export const branchService = {
     return response.data;
   }
 };
+
+/** Every branch, loaded once and shared by the list and every branch picker */
+export const allBranchesQuery = queryOptions({ queryKey: ['branches', 'all'], queryFn: branchService.all, staleTime: 60_000 });
 
 // Locations — created separately from a branch, then linked back via branch_id
 export const locationService = {

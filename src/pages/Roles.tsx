@@ -18,7 +18,7 @@ import {
   type AdminRole,
   type AdminRoleAssignment,
 } from '../services/adminAccessService';
-import { branchService } from '../services/branchService';
+import { allBranchesQuery } from '../services/branchService';
 import { useAuth } from '../contexts/AuthContext';
 import type { AdminPermission } from '../auth/permissions';
 
@@ -34,12 +34,10 @@ export const Roles = () => {
 
   const { data: roles = [], isLoading: rolesLoading } = useQuery({ queryKey: ['admin-roles'], queryFn: adminAccessService.roles });
   const { data: permissions = [] } = useQuery({ queryKey: ['admin-permissions'], queryFn: adminAccessService.permissions });
-  const { data: branchData } = useQuery({
-    queryKey: ['branches', 'all-for-roles'],
-    queryFn: () => branchService.getAll({ limit: 1000 }),
+  const { data: branches = [] } = useQuery({
+    ...allBranchesQuery,
     enabled: can('branches.view'),
   });
-  const branches = branchData?.branches ?? [];
 
   const tabs: Array<{ id: Tab; label: string }> = [
     { id: 'admins', label: 'Admins' },
@@ -57,7 +55,7 @@ export const Roles = () => {
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+            className={`px-4 max-sm:px-3 py-1.5 max-md:py-2.5 whitespace-nowrap rounded-full text-sm font-medium transition-colors ${
               tab === t.id ? 'bg-white shadow-ios text-ios-label' : 'text-ios-secondary-label hover:text-ios-label'
             }`}
           >
@@ -213,7 +211,7 @@ const AssignmentEditor = ({
               <span className="font-medium">{v.roleName ?? roleName(v.roleId)}</span>
               <span className="text-ios-secondary-label"> · {v.branchName ?? branchName(v.branchId)}</span>
             </span>
-            <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} className="p-1 text-ios-gray hover:text-ios-red" aria-label="Remove role">
+            <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} className="tap p-1 text-ios-gray hover:text-ios-red" aria-label="Remove role">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -409,10 +407,10 @@ const RolesTab = ({ roles, permissions }: { roles: AdminRole[]; permissions: Adm
               </div>
               {!role.isLocked && (
                 <div className="flex gap-1 shrink-0">
-                  <button onClick={() => setEditing(role)} className="p-1 text-ios-gray hover:text-ios-label" title="Edit"><Pencil className="w-4 h-4" /></button>
+                  <button onClick={() => setEditing(role)} className="tap p-1 text-ios-gray hover:text-ios-label" title="Edit"><Pencil className="w-4 h-4" /></button>
                   <button
                     onClick={() => { if (window.confirm(`Delete the ${role.name} role?`)) remove.mutate(role.id); }}
-                    className="p-1 text-ios-gray hover:text-ios-red disabled:opacity-40"
+                    className="tap p-1 text-ios-gray hover:text-ios-red disabled:opacity-40"
                     disabled={role.holderCount > 0}
                     title={role.holderCount > 0 ? 'Take this role off its admins first' : 'Delete'}
                   >

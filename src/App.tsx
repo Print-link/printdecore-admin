@@ -1,45 +1,57 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AppToaster } from "./components/toast/AppToaster";
+import { Layout } from "./components/Layout";
+import { LoadingSpinner } from "./components/LoadingSpinner";
 import { AuthProvider } from "./contexts/AuthContext";
 import { NoAccess, ProtectedRoute } from "./layout/ProtectedRoute";
 import { useAuth } from "./contexts/AuthContext";
 import { firstAllowedPath } from "./auth/permissions";
 import { Login } from "./pages/Login";
-import { AcceptInvite } from "./pages/AcceptInvite";
-import { Dashboard } from "./pages/Dashboard";
-import { Managers } from "./pages/Managers";
-import { Branches } from "./pages/Branches";
-import { BranchCreate } from "./pages/BranchCreate";
-import { BranchEdit } from "./pages/BranchEdit";
-import { BranchDetail } from "./pages/BranchDetail";
-import { Clerks } from "./pages/Clerks";
-import { Clients } from "./pages/Clients";
-import { Support } from "./pages/Support";
-import { Orders } from "./pages/Orders";
-import { OrderDetail } from "./pages/OrderDetail";
-import { QuotationQueue } from "./pages/QuotationQueue";
-import { Services } from "./pages/Services";
-import { ProductPricing } from "./pages/ProductPricing";
-import { PricingMigration } from "./pages/PricingMigration";
-import { BillingOverview } from "./pages/billing/Overview";
-import { BillingShops } from "./pages/billing/Shops";
-import { BillingShopDetail } from "./pages/billing/ShopDetail";
-import { BillingPlans } from "./pages/billing/Plans";
-import { BillingUsage } from "./pages/billing/Usage";
-import { BillingActivity } from "./pages/billing/Activity";
-import { BillingSettingsPage } from "./pages/billing/Settings";
-import { Commission } from "./pages/Commission";
-import { Reports } from "./pages/Reports";
-import { WhatsApp } from "./pages/WhatsApp";
-import { ActivityLogs } from "./pages/ActivityLogs";
-import { Roles } from "./pages/Roles";
-import BlogPosts from "./pages/BlogPosts";
-import { Waitlist } from "./pages/Waitlist";
-import { Discounts } from "./pages/Discounts";
-import { PromoBanners } from "./pages/PromoBanners";
-import { PrinterSales } from "./pages/PrinterSales";
-import { PrinterListings } from "./pages/PrinterListings";
+
+// Each page is downloaded when it is first opened
+const AcceptInvite = lazy(() => import("./pages/AcceptInvite").then((m) => ({ default: m.AcceptInvite })));
+const Dashboard = lazy(() => import("./pages/Dashboard").then((m) => ({ default: m.Dashboard })));
+const Managers = lazy(() => import("./pages/Managers").then((m) => ({ default: m.Managers })));
+const Branches = lazy(() => import("./pages/Branches").then((m) => ({ default: m.Branches })));
+const BranchCreate = lazy(() => import("./pages/BranchCreate").then((m) => ({ default: m.BranchCreate })));
+const BranchEdit = lazy(() => import("./pages/BranchEdit").then((m) => ({ default: m.BranchEdit })));
+const BranchDetail = lazy(() => import("./pages/BranchDetail").then((m) => ({ default: m.BranchDetail })));
+const Clerks = lazy(() => import("./pages/Clerks").then((m) => ({ default: m.Clerks })));
+const Clients = lazy(() => import("./pages/Clients").then((m) => ({ default: m.Clients })));
+const Support = lazy(() => import("./pages/Support").then((m) => ({ default: m.Support })));
+const Orders = lazy(() => import("./pages/Orders").then((m) => ({ default: m.Orders })));
+const OrderDetail = lazy(() => import("./pages/OrderDetail").then((m) => ({ default: m.OrderDetail })));
+const QuotationQueue = lazy(() => import("./pages/QuotationQueue").then((m) => ({ default: m.QuotationQueue })));
+const Services = lazy(() => import("./pages/Services").then((m) => ({ default: m.Services })));
+const ProductPricing = lazy(() => import("./pages/ProductPricing").then((m) => ({ default: m.ProductPricing })));
+const PricingMigration = lazy(() => import("./pages/PricingMigration").then((m) => ({ default: m.PricingMigration })));
+const BillingOverview = lazy(() => import("./pages/billing/Overview").then((m) => ({ default: m.BillingOverview })));
+const BillingShops = lazy(() => import("./pages/billing/Shops").then((m) => ({ default: m.BillingShops })));
+const BillingShopDetail = lazy(() => import("./pages/billing/ShopDetail").then((m) => ({ default: m.BillingShopDetail })));
+const BillingPlans = lazy(() => import("./pages/billing/Plans").then((m) => ({ default: m.BillingPlans })));
+const BillingUsage = lazy(() => import("./pages/billing/Usage").then((m) => ({ default: m.BillingUsage })));
+const BillingActivity = lazy(() => import("./pages/billing/Activity").then((m) => ({ default: m.BillingActivity })));
+const BillingSettingsPage = lazy(() => import("./pages/billing/Settings").then((m) => ({ default: m.BillingSettingsPage })));
+const Commission = lazy(() => import("./pages/Commission").then((m) => ({ default: m.Commission })));
+const Reports = lazy(() => import("./pages/Reports").then((m) => ({ default: m.Reports })));
+const WhatsApp = lazy(() => import("./pages/WhatsApp").then((m) => ({ default: m.WhatsApp })));
+const ActivityLogs = lazy(() => import("./pages/ActivityLogs").then((m) => ({ default: m.ActivityLogs })));
+const Roles = lazy(() => import("./pages/Roles").then((m) => ({ default: m.Roles })));
+const Waitlist = lazy(() => import("./pages/Waitlist").then((m) => ({ default: m.Waitlist })));
+const Discounts = lazy(() => import("./pages/Discounts").then((m) => ({ default: m.Discounts })));
+const PromoBanners = lazy(() => import("./pages/PromoBanners").then((m) => ({ default: m.PromoBanners })));
+const PrinterSales = lazy(() => import("./pages/PrinterSales").then((m) => ({ default: m.PrinterSales })));
+const PrinterListings = lazy(() => import("./pages/PrinterListings").then((m) => ({ default: m.PrinterListings })));
+const BlogPosts = lazy(() => import("./pages/BlogPosts"));
+
+/** Keeps the navigation on screen while a page downloads */
+const PageLoading = () => (
+  <Layout>
+    <div className="flex justify-center py-16"><LoadingSpinner /></div>
+  </Layout>
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -100,12 +112,12 @@ function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/login" element={<Login />} />
-            <Route path="/accept-invite" element={<AcceptInvite />} />
+            <Route path="/accept-invite" element={<Suspense fallback={null}><AcceptInvite /></Suspense>} />
             {protectedRoutes.map(({ path, element }) => (
               <Route
                 key={path}
                 path={path}
-                element={<ProtectedRoute>{element}</ProtectedRoute>}
+                element={<ProtectedRoute><Suspense fallback={<PageLoading />}>{element}</Suspense></ProtectedRoute>}
               />
             ))}
             <Route path="/no-access" element={<ProtectedRoute><NoAccess /></ProtectedRoute>} />

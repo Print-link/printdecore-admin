@@ -44,7 +44,7 @@ export const BillingShopDetail = () => {
         <LoadError onRetry={() => q.refetch()} />
       ) : (
         <>
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <div className="space-y-5 lg:col-span-2">
               <CurrentPlan d={d} onAction={setDialog} onResume={() => resume.mutate()} resuming={resume.isPending} />
               <Limits d={d} />
@@ -223,7 +223,7 @@ function Payments({ d }: { d: Detail }) {
         <p className="px-5 py-6 text-sm text-ios-secondary-label">No payments yet.</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] text-sm">
+          <table className="table-cards w-full xl:min-w-[560px] text-sm">
             <thead>
               <tr className="border-b border-ios-gray5 text-left text-xs text-ios-secondary-label">
                 <th className="px-5 py-2 font-medium">Paid</th>
@@ -238,14 +238,14 @@ function Payments({ d }: { d: Detail }) {
               {d.payments.map((p) => (
                 <tr key={p.reference} className="border-b border-ios-gray5 last:border-0 align-top">
                   <td className="whitespace-nowrap px-5 py-2.5 text-ios-label">{day(p.paidAt)}</td>
-                  <td className="px-3 py-2.5 text-ios-label">{p.planName}</td>
-                  <td className="px-3 py-2.5 text-ios-label">
+                  <td data-label="Plan" className="px-3 py-2.5 text-ios-label">{p.planName}</td>
+                  <td data-label="How" className="px-3 py-2.5 text-ios-label">
                     {METHOD[p.method] ?? p.method}
                     {p.recordedBy && <span className="block text-xs text-ios-secondary-label">recorded by {p.recordedBy}</span>}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2.5 text-ios-label">{day(p.periodEnd)}</td>
-                  <td className="px-3 py-2.5 text-right tabular-nums font-medium text-ios-label">{ghs(p.amount)}</td>
-                  <td className="px-5 py-2.5 font-mono text-xs text-ios-secondary-label">
+                  <td data-label="Covers until" className="whitespace-nowrap px-3 py-2.5 text-ios-label">{day(p.periodEnd)}</td>
+                  <td data-label="Amount" className="px-3 py-2.5 text-right tabular-nums font-medium text-ios-label">{ghs(p.amount)}</td>
+                  <td data-label="Reference" className="px-5 py-2.5 font-mono text-xs text-ios-secondary-label">
                     {p.reference}
                     {p.note && <span className="block font-sans">{p.note}</span>}
                   </td>
@@ -297,8 +297,8 @@ function Owner({ d }: { d: Detail }) {
     <Panel title="Owner">
       <dl className="divide-y divide-ios-gray5 px-5">
         <Row label="Name">{s.name}</Row>
-        <Row label="Email"><a href={`mailto:${s.email}`} className="hover:underline">{s.email}</a></Row>
-        {s.phone && <Row label="Phone"><a href={`tel:${s.phone}`} className="hover:underline">{s.phone}</a></Row>}
+        <Row label="Email"><a href={`mailto:${s.email}`} className="tap hover:underline">{s.email}</a></Row>
+        {s.phone && <Row label="Phone"><a href={`tel:${s.phone}`} className="tap hover:underline">{s.phone}</a></Row>}
         <Row label="Branches">{s.branches}</Row>
         <Row label="Joined">{day(s.joinedAt)}</Row>
       </dl>
@@ -336,7 +336,7 @@ function Overrides({ d, onEdit }: { d: Detail; onEdit: () => void }) {
       title="Overrides"
       aside={
         <Can permission="finance.manage">
-          <button onClick={onEdit} className="font-medium text-ios-label hover:underline">Edit</button>
+          <button onClick={onEdit} className="tap font-medium text-ios-label hover:underline">Edit</button>
         </Can>
       }
     >

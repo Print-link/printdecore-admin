@@ -134,7 +134,7 @@ export const Discounts = () => {
                       <div className="relative" ref={(el) => { dropdownRefs.current[d.id] = el; }} onClick={(e) => e.stopPropagation()}>
                         <button
                           onClick={() => setOpenMenuId(openMenuId === d.id ? null : d.id)}
-                          className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
+                          className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
                           type="button"
                           aria-label="More actions"
                         >
@@ -142,9 +142,9 @@ export const Discounts = () => {
                         </button>
                         {openMenuId === d.id && (
                           <div className="absolute right-0 mt-1 w-32 bg-white rounded-ios shadow-ios border border-ios-gray5 py-1 z-10">
-                            <button onClick={() => { setAssigningDiscount(d); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-label hover:bg-ios-gray6">Assign</button>
-                            <button onClick={() => { setEditingDiscount(d); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
-                            <button onClick={() => { if (window.confirm('Delete this discount?')) deleteMutation.mutate(d.id); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-red hover:bg-ios-red/10">Delete</button>
+                            <button onClick={() => { setAssigningDiscount(d); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-label hover:bg-ios-gray6">Assign</button>
+                            <button onClick={() => { setEditingDiscount(d); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
+                            <button onClick={() => { if (window.confirm('Delete this discount?')) deleteMutation.mutate(d.id); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-red hover:bg-ios-red/10">Delete</button>
                           </div>
                         )}
                       </div>
@@ -162,7 +162,7 @@ export const Discounts = () => {
         {/* Create Modal */}
         <Modal isOpen={isCreateOpen} onClose={() => setIsCreateOpen(false)} title="Create Discount" size="large">
           <form onSubmit={handleCreate} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label="Code">
                 <input type="text" name="code" required placeholder="WELCOME10" className={iosInputCls} style={{ textTransform: 'uppercase' }} />
               </FormField>
@@ -173,7 +173,7 @@ export const Discounts = () => {
             <FormField label="Description">
               <input type="text" name="description" placeholder="Optional description" className={iosInputCls} />
             </FormField>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <FormField label="Type">
                 <select name="discountType" required className={iosInputCls}>
                   <option value="percentage">Percentage (%)</option>
@@ -191,7 +191,7 @@ export const Discounts = () => {
                 </select>
               </FormField>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label="Target">
                 <select name="targetType" className={iosInputCls}>
                   <option value="all">Everyone</option>
@@ -204,7 +204,7 @@ export const Discounts = () => {
                 <input type="datetime-local" name="expiresAt" className={iosInputCls} />
               </FormField>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label="Max Total Uses">
                 <input type="number" name="maxUses" min="1" placeholder="Unlimited" className={iosInputCls} />
               </FormField>
@@ -212,7 +212,7 @@ export const Discounts = () => {
                 <input type="number" name="maxUsesPerCustomer" min="1" defaultValue="1" className={iosInputCls} />
               </FormField>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField label="Min Order Amount">
                 <input type="number" name="minOrderAmount" step="0.01" min="0" placeholder="No minimum" className={iosInputCls} />
               </FormField>
@@ -239,7 +239,7 @@ export const Discounts = () => {
               <FormField label="Description">
                 <input type="text" name="description" defaultValue={editingDiscount.description} className={iosInputCls} />
               </FormField>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <FormField label="Value">
                   <input type="number" name="discountValue" defaultValue={editingDiscount.discountValue} step="0.01" min="0.01" className={iosInputCls} />
                 </FormField>
@@ -247,7 +247,7 @@ export const Discounts = () => {
                   <input type="datetime-local" name="expiresAt" defaultValue={editingDiscount.expiresAt?.slice(0, 16)} className={iosInputCls} />
                 </FormField>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <FormField label="Max Total Uses">
                   <input type="number" name="maxUses" defaultValue={editingDiscount.maxUses} min="1" placeholder="Unlimited" className={iosInputCls} />
                 </FormField>
@@ -255,7 +255,7 @@ export const Discounts = () => {
                   <input type="number" name="maxUsesPerCustomer" defaultValue={editingDiscount.maxUsesPerCustomer} min="1" className={iosInputCls} />
                 </FormField>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <FormField label="Min Order Amount">
                   <input type="number" name="minOrderAmount" defaultValue={editingDiscount.minOrderAmount} step="0.01" min="0" className={iosInputCls} />
                 </FormField>
@@ -294,7 +294,7 @@ function AssignModal({ discount, onClose }: { discount: Discount | null; onClose
 
   const { data: clientsData } = useQuery({
     queryKey: ['clients-for-assign'],
-    queryFn: () => clientService.getAll({ limit: 200 }),
+    queryFn: () => clientService.getAll(),
     enabled: !!discount && tab === 'customers',
   });
 
@@ -341,13 +341,13 @@ function AssignModal({ discount, onClose }: { discount: Discount | null; onClose
         <div className="flex gap-2 mb-4">
           <button
             onClick={() => { setTab('waitlist'); setSelected(new Set()); }}
-            className={`px-3 py-1.5 text-sm rounded-full font-medium ${tab === 'waitlist' ? 'bg-brand text-ios-label' : 'bg-ios-gray6 text-ios-secondary-label'}`}
+            className={`px-3 py-1.5 max-md:py-2.5 text-sm rounded-full font-medium ${tab === 'waitlist' ? 'bg-brand text-ios-label' : 'bg-ios-gray6 text-ios-secondary-label'}`}
           >
             Waitlist
           </button>
           <button
             onClick={() => { setTab('customers'); setSelected(new Set()); }}
-            className={`px-3 py-1.5 text-sm rounded-full font-medium ${tab === 'customers' ? 'bg-brand text-ios-label' : 'bg-ios-gray6 text-ios-secondary-label'}`}
+            className={`px-3 py-1.5 max-md:py-2.5 text-sm rounded-full font-medium ${tab === 'customers' ? 'bg-brand text-ios-label' : 'bg-ios-gray6 text-ios-secondary-label'}`}
           >
             Customers
           </button>

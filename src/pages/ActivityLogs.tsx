@@ -62,7 +62,7 @@ export const ActivityLogs = () => {
         ) : (
           <>
             <div className="bg-white rounded-ios shadow-ios overflow-hidden">
-              <table className="w-full text-sm">
+              <table className="table-cards w-full text-sm">
                 <thead>
                   <tr>
                     <th className="text-left px-4 py-3 font-medium text-ios-secondary-label">Timestamp</th>
@@ -77,15 +77,15 @@ export const ActivityLogs = () => {
                   {data?.logs.map((log) => (
                     <tr key={log.id} className="hover:bg-ios-gray6">
                       <td className="px-4 py-3 text-xs text-ios-secondary-label whitespace-nowrap">{new Date(log.createdAt).toLocaleString()}</td>
-                      <td className="px-4 py-3 font-medium text-ios-label">{log.userName || log.userId}</td>
-                      <td className="px-4 py-3">
+                      <td data-label="User" className="px-4 py-3 font-medium text-ios-label">{log.userName || log.userId}</td>
+                      <td data-label="Role" className="px-4 py-3">
                         <Badge variant="neutral">{log.userRole}</Badge>
                       </td>
-                      <td className="px-4 py-3">
+                      <td data-label="Action" className="px-4 py-3">
                         <Badge variant={actionBadgeVariant(log.action)}>{log.action}</Badge>
                       </td>
-                      <td className="px-4 py-3 text-ios-secondary-label">{log.entityType}{log.entityId ? ` #${log.entityId.slice(-6)}` : ''}</td>
-                      <td className="px-4 py-3 text-xs text-ios-gray max-w-[200px] truncate">{log.details ? JSON.stringify(log.details) : '-'}</td>
+                      <td data-label="Entity" className="px-4 py-3 text-ios-secondary-label">{log.entityType}{log.entityId ? ` #${log.entityId.slice(-6)}` : ''}</td>
+                      <td data-label="Details" className="px-4 py-3 text-xs text-ios-gray max-w-[200px] max-xl:max-w-[110px] max-md:max-w-none truncate">{log.details ? JSON.stringify(log.details) : '-'}</td>
                     </tr>
                   ))}
                   {(!data?.logs || data.logs.length === 0) && (
