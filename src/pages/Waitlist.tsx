@@ -58,10 +58,10 @@ export const Waitlist = () => {
       <div>
         <PageHeader title="Waitlist" subtitle="People who signed up for early access" />
 
-        <div className="grid grid-cols-3 gap-4 mb-4">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-4">
           {stats.map((s) => (
-            <Card key={s.label} className="p-4">
-              <p className="text-xs font-medium text-ios-secondary-label uppercase tracking-wide">{s.label}</p>
+            <Card key={s.label} className="p-3 sm:p-4">
+              <p className="text-xs font-medium text-ios-secondary-label uppercase tracking-wide max-sm:normal-case max-sm:tracking-normal">{s.label}</p>
               <p className="text-2xl font-bold text-ios-label mt-1">{s.value}</p>
             </Card>
           ))}

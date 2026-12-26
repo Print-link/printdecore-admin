@@ -69,7 +69,7 @@ export const WhatsApp = () => {
               <p className="text-xs font-semibold text-ios-secondary-label uppercase tracking-wide mb-1 px-3.5">Recent Broadcasts</p>
               {broadcastData?.broadcasts && broadcastData.broadcasts.length > 0 ? (
                 <Card className="overflow-hidden">
-                  <table className="w-full text-sm">
+                  <table className="table-cards w-full text-sm">
                     <thead>
                       <tr>
                         <th className="text-left px-4 py-3 font-medium text-ios-secondary-label">Name</th>
@@ -84,13 +84,13 @@ export const WhatsApp = () => {
                       {broadcastData.broadcasts.map((bc: any) => (
                         <tr key={bc.id} className="hover:bg-ios-gray6">
                           <td className="px-4 py-3 font-medium text-ios-label">{bc.name}</td>
-                          <td className="px-4 py-3 text-ios-secondary-label">{bc.targetType} ({bc.recipientCount})</td>
-                          <td className="px-4 py-3">
+                          <td data-label="Target" className="px-4 py-3 text-ios-secondary-label">{bc.targetType} ({bc.recipientCount})</td>
+                          <td data-label="Status" className="px-4 py-3">
                             <Badge variant={broadcastBadgeVariant(bc.status)}>{bc.status}</Badge>
                           </td>
-                          <td className="px-4 py-3 text-right text-ios-label">{bc.sentCount}</td>
-                          <td className="px-4 py-3 text-right text-ios-secondary-label">{bc.failedCount}</td>
-                          <td className="px-4 py-3 text-ios-secondary-label">{new Date(bc.createdAt).toLocaleDateString()}</td>
+                          <td data-label="Sent" className="px-4 py-3 text-right text-ios-label">{bc.sentCount}</td>
+                          <td data-label="Failed" className="px-4 py-3 text-right text-ios-secondary-label">{bc.failedCount}</td>
+                          <td data-label="Date" className="px-4 py-3 text-ios-secondary-label">{new Date(bc.createdAt).toLocaleDateString()}</td>
                         </tr>
                       ))}
                     </tbody>

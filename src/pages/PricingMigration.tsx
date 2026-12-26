@@ -141,7 +141,7 @@ function ReviewCard({ agentServiceId, items }: { agentServiceId: string; items: 
             <span className="flex-1 min-w-[160px] text-sm text-ios-label">
               {i.vendorName} <span className="text-xs text-ios-gray">({i.vendorKey.split(':')[0] === 'base' ? 'size' : 'option'})</span>
             </span>
-            <select className={smallInputCls} value={choice[i.vendorKey] ?? ''} onChange={(e) => setChoice({ ...choice, [i.vendorKey]: e.target.value })}>
+            <select className={`${smallInputCls} max-sm:w-full`} value={choice[i.vendorKey] ?? ''} onChange={(e) => setChoice({ ...choice, [i.vendorKey]: e.target.value })}>
               <option value="">Choose…</option>
               {targets.map((t) => <option key={t.key} value={t.key}>Is {t.label}</option>)}
               <option value="drop">Drop it — the shop stops offering it</option>
@@ -204,9 +204,9 @@ function VendorRow({ plan: v }: { plan: VendorPlan }) {
   const reviewed = v.matches.filter((m) => m.how !== 'same_key');
   return (
     <div className="px-4 py-3">
-      <div className="flex items-center gap-3">
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-ios-label truncate">
+      <div className="flex items-center gap-3 max-sm:flex-wrap max-sm:justify-end">
+        <div className="flex-1 min-w-0 max-sm:basis-full">
+          <p className="text-sm font-medium text-ios-label truncate max-sm:whitespace-normal">
             {v.branchName} · {v.productName} {!v.isActive && <span className="text-xs text-ios-gray font-normal">· switched off</span>}
           </p>
           <p className="text-xs text-ios-secondary-label">
@@ -218,7 +218,7 @@ function VendorRow({ plan: v }: { plan: VendorPlan }) {
         </div>
         <Badge variant={stage.variant}>{stage.label}</Badge>
         {(v.checks.checked > 0 || reviewed.length > 0 || v.disabledOptionKeys.length > 0) && (
-          <button className="text-xs text-brand-hover font-medium" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Details'}</button>
+          <button className="tap text-xs text-brand-hover font-medium" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Details'}</button>
         )}
         {canMove && <Button size="sm" variant={v.stage === 'ready' ? 'primary' : 'secondary'} disabled={busy} onClick={move}>Move</Button>}
       </div>

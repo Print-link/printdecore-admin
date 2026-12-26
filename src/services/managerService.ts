@@ -1,4 +1,6 @@
 import api from '../config/api';
+import { queryOptions } from '@tanstack/react-query';
+import { pageOf, type PageQuery } from '../utils/pageOf';
 import type { User, Manager } from '../types';
 
 // Users (Managers in backend) — legacy naming kept alongside `managerService` below;
@@ -46,30 +48,16 @@ export const userService = {
   },
 };
 
+/** One page of the managers, for the Managers list */
+export const pageManagers = (managers: Manager[], query: PageQuery) => {
+  const { rows, pagination } = pageOf(managers, query, (m) => [`${m.firstName} ${m.lastName}`, m.email]);
+  return { managers: rows, pagination };
+};
+
 export const managerService = {
-  getAll: async (params?: { page?: number; limit?: number; search?: string }) => {
-    const response = await api.get<{ success: boolean; data: Manager[]; count: number }>('/managers');
-    let managers = response.data.data || [];
-
-    if (params?.search) {
-      const searchLower = params.search.toLowerCase();
-      managers = managers.filter(m =>
-        m.firstName.toLowerCase().includes(searchLower) ||
-        m.lastName.toLowerCase().includes(searchLower) ||
-        m.email.toLowerCase().includes(searchLower)
-      );
-    }
-
-    const totalItems = managers.length;
-    const currentPage = params?.page || 1;
-    const itemsPerPage = params?.limit || 10;
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const paginatedManagers = managers.slice(startIndex, startIndex + itemsPerPage);
-
-    return {
-      managers: paginatedManagers,
-      pagination: { currentPage, totalPages: Math.ceil(totalItems / itemsPerPage), totalItems, itemsPerPage }
-    };
+  all: async () => {
+    const response = await api.get<{ success: boolean; data: Manager[] }>('/managers');
+    return response.data.data || [];
   },
   create: async (data: any) => {
     const response = await api.post<{ success: boolean; data: Manager }>('/auth/register', data);
@@ -84,3 +72,6 @@ export const managerService = {
     return response.data;
   }
 };
+
+/** Every manager, loaded once and shared by the list and the branch forms */
+export const allManagersQuery = queryOptions({ queryKey: ['managers', 'all'], queryFn: managerService.all, staleTime: 60_000 });

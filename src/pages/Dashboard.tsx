@@ -147,7 +147,7 @@ export const Dashboard = () => {
           {!recentOrders || recentOrders.orders.length === 0 ? (
             <div className="px-5 py-10 text-center text-sm text-ios-gray">No orders yet</div>
           ) : (
-            <table className="w-full text-sm">
+            <table className="table-cards w-full text-sm">
               <thead className="bg-ios-gray6">
                 <tr>
                   <th className="text-left px-5 py-2.5 font-medium text-ios-secondary-label">Order</th>
@@ -162,11 +162,11 @@ export const Dashboard = () => {
                 {recentOrders.orders.map((o) => (
                   <tr key={o.id} className="hover:bg-ios-gray6 cursor-pointer" onClick={() => navigate('/orders')}>
                     <td className="px-5 py-3 font-medium text-ios-label">#{o.id.slice(0, 8)}</td>
-                    <td className="px-5 py-3 text-ios-secondary-label">{o.customerName || '-'}</td>
-                    <td className="px-5 py-3 text-ios-secondary-label">{o.branchName || '-'}</td>
-                    <td className="px-5 py-3"><Badge variant={statusVariant[o.status]}>{o.status.replace(/_/g, ' ')}</Badge></td>
-                    <td className="px-5 py-3 text-right text-ios-label">GHS {Number(o.totalPrice).toFixed(2)}</td>
-                    <td className="px-5 py-3 text-right text-ios-gray">{new Date(o.createdAt).toLocaleDateString()}</td>
+                    <td data-label="Customer" className="px-5 py-3 text-ios-secondary-label">{o.customerName || '-'}</td>
+                    <td data-label="Branch" className="px-5 py-3 text-ios-secondary-label">{o.branchName || '-'}</td>
+                    <td data-label="Status" className="px-5 py-3"><Badge variant={statusVariant[o.status]}>{o.status.replace(/_/g, ' ')}</Badge></td>
+                    <td data-label="Total" className="px-5 py-3 text-right text-ios-label">GHS {Number(o.totalPrice).toFixed(2)}</td>
+                    <td data-label="Date" className="px-5 py-3 text-right text-ios-gray">{new Date(o.createdAt).toLocaleDateString()}</td>
                   </tr>
                 ))}
               </tbody>

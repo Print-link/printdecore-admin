@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useDebounced } from '../hooks/useDebounced';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { MapPin, Navigation, UserRound } from 'lucide-react';
 import { formatRelative } from '../utils/date';
 import { clientService } from '../services/superAdminService';
@@ -16,9 +17,11 @@ export const Clients = () => {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('');
 
+  const term = useDebounced(search);
   const { data, isLoading } = useQuery({
-    queryKey: ['clients', page, search, statusFilter],
-    queryFn: () => clientService.getAll({ page, limit: 10, search: search || undefined, isActive: statusFilter ? statusFilter === 'active' : undefined }),
+    queryKey: ['clients', page, term, statusFilter],
+    placeholderData: keepPreviousData,
+    queryFn: () => clientService.getAll({ page, limit: 10, search: term || undefined, isActive: statusFilter ? statusFilter === 'active' : undefined }),
   });
 
   return (

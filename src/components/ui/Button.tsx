@@ -17,8 +17,8 @@ const variantCls: Record<Variant, string> = {
 };
 
 const sizeCls: Record<Size, string> = {
-  sm: 'px-3 py-1.5 text-xs',
-  md: 'px-4 py-2 text-sm',
+  sm: 'px-3 py-1.5 text-xs max-md:min-h-11 max-md:px-4 max-md:text-sm',
+  md: 'px-4 py-2 text-sm max-md:min-h-11',
 };
 
 export const Button = ({ variant = 'primary', size = 'md', className = '', children, ...rest }: ButtonProps) => {

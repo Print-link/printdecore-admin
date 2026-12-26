@@ -31,15 +31,15 @@ interface ListRowProps {
 
 export const ListRow = ({ leading, title, subtitle, trailing, chevron, onClick, destructive }: ListRowProps) => (
   <div
-    className={`flex items-center gap-3 px-3.5 py-2.5 ${onClick ? 'cursor-pointer hover:bg-ios-gray6 active:bg-ios-gray5' : ''}`}
+    className={`flex items-center gap-3 max-sm:flex-wrap max-sm:gap-y-2 px-3.5 py-2.5 ${onClick ? 'cursor-pointer hover:bg-ios-gray6 active:bg-ios-gray5' : ''}`}
     onClick={onClick}
   >
     {leading && <div className="shrink-0">{leading}</div>}
-    <div className="flex-1 min-w-0">
-      <p className={`text-sm font-medium truncate ${destructive ? 'text-ios-red' : 'text-ios-label'}`}>{title}</p>
-      {subtitle && <p className="text-xs text-ios-secondary-label truncate mt-0.5">{subtitle}</p>}
+    <div className="flex-1 min-w-0 max-sm:min-w-32">
+      <p className={`text-sm font-medium truncate max-sm:whitespace-normal max-sm:wrap-anywhere ${destructive ? 'text-ios-red' : 'text-ios-label'}`}>{title}</p>
+      {subtitle && <p className="text-xs text-ios-secondary-label truncate max-sm:whitespace-normal max-sm:wrap-anywhere mt-0.5">{subtitle}</p>}
     </div>
-    {trailing && <div className="shrink-0 flex items-center gap-2">{trailing}</div>}
+    {trailing && <div className="shrink-0 max-w-full ml-auto flex items-center gap-2">{trailing}</div>}
     {chevron && <ChevronRight className="w-4 h-4 text-ios-gray3 shrink-0" />}
   </div>
 );

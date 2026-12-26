@@ -91,7 +91,7 @@ export const QuoteComposer = ({ quotation, orderStatus, referencePrice, onSent }
       ) : (
         <>
           <FormField label="Price for the job (GHS) — before the platform service fee">
-            <div className="flex gap-2">
+            <div className="flex gap-2 max-sm:flex-col">
               <input
                 type="number"
                 inputMode="decimal"

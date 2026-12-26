@@ -10,7 +10,7 @@ const variantCls: Record<Variant, string> = {
 };
 
 export const Badge = ({ variant = 'neutral', children }: { variant?: Variant; children: ReactNode }) => (
-  <span className={`inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full ${variantCls[variant]}`}>
+  <span className={`inline-flex whitespace-nowrap px-2.5 py-0.5 text-xs font-medium rounded-full ${variantCls[variant]}`}>
     {children}
   </span>
 );

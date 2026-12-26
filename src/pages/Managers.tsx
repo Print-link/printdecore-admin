@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
+import { useDebounced } from '../hooks/useDebounced';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { MoreVertical, UserRound, Mail, ShieldCheck, ArrowLeft } from 'lucide-react';
-import { managerService, otpService } from '../services/superAdminService';
+import { allManagersQuery, managerService, otpService, pageManagers } from '../services/superAdminService';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { Layout } from '../components/Layout';
 import { Modal } from '../components/Modal';
@@ -58,9 +59,11 @@ export const Managers = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside, true);
   }, [openDropdownId]);
 
+  // The server sends every manager, so ask once and search or turn pages without asking again
+  const term = useDebounced(search, 150);
   const { data, isLoading } = useQuery({
-    queryKey: ['managers', page, search],
-    queryFn: () => managerService.getAll({ page, limit: 10, search: search || undefined }),
+    ...allManagersQuery,
+    select: (managers) => pageManagers(managers, { page, limit: 10, search: term }),
   });
 
   const sendOtpMutation = useMutation({
@@ -177,12 +180,12 @@ export const Managers = () => {
                   subtitle={manager.email}
                   trailing={
                     <>
-                      <Badge variant="neutral">{manager.role}</Badge>
+                      <span className="contents max-sm:hidden"><Badge variant="neutral">{manager.role}</Badge></span>
                       <Can permission="vendors.manage">
                       <div className="relative" ref={(el) => { dropdownRefs.current[manager.id] = el; }}>
                         <button
                           onClick={() => setOpenDropdownId(openDropdownId === manager.id ? null : manager.id)}
-                          className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
+                          className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
                           type="button"
                           aria-label="More actions"
                         >
@@ -190,8 +193,8 @@ export const Managers = () => {
                         </button>
                         {openDropdownId === manager.id && (
                           <div className="absolute right-0 mt-1 w-36 bg-white rounded-ios shadow-ios border border-ios-gray5 py-1 z-10">
-                            <button onClick={() => { setEditingManager(manager); setIsEditModalOpen(true); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
-                            <button onClick={() => { if (window.confirm('Remove this manager?')) deleteMutation.mutate(manager.id); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-red hover:bg-ios-red/10">Remove</button>
+                            <button onClick={() => { setEditingManager(manager); setIsEditModalOpen(true); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
+                            <button onClick={() => { if (window.confirm('Remove this manager?')) deleteMutation.mutate(manager.id); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-red hover:bg-ios-red/10">Remove</button>
                           </div>
                         )}
                       </div>
@@ -290,7 +293,7 @@ export const Managers = () => {
               <FormField label="Email">
                 <input type="email" value={regEmail} disabled className={`${iosInputCls} opacity-60`} />
               </FormField>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <FormField label="First Name">
                   <input type="text" name="firstName" required className={iosInputCls} placeholder="First Name" autoFocus />
                 </FormField>
@@ -318,7 +321,7 @@ export const Managers = () => {
         <Modal isOpen={isEditModalOpen} onClose={() => { setIsEditModalOpen(false); setEditingManager(null); }} title="Edit Manager">
           {editingManager && (
             <form onSubmit={handleSubmitEdit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <FormField label="First Name">
                   <input type="text" name="firstName" defaultValue={editingManager.firstName} required className={iosInputCls} />
                 </FormField>

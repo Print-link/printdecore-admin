@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { ArrowLeft } from 'lucide-react';
-import { orderService, branchService, quotationService, printRequestService } from '../services/superAdminService';
+import { orderService, allBranchesQuery, quotationService, printRequestService } from '../services/superAdminService';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { Layout } from '../components/Layout';
 import { Badge } from '../components/ui/Badge';
@@ -62,8 +62,7 @@ export const OrderDetail = () => {
   const canQuote = can('quotes.manage', orderBranch);
 
   const { data: branches } = useQuery({
-    queryKey: ['branches', 'for-vendor-assignment'],
-    queryFn: () => branchService.getAll({ limit: 500 }),
+    ...allBranchesQuery,
     enabled: can('orders.assign'),
   });
 
@@ -133,7 +132,7 @@ export const OrderDetail = () => {
   return (
     <Layout>
       <div>
-        <button onClick={() => navigate('/orders')} className="flex items-center gap-1 text-sm font-medium text-brand-hover hover:opacity-70 mb-3">
+        <button onClick={() => navigate('/orders')} className="tap flex items-center gap-1 text-sm font-medium text-brand-hover hover:opacity-70 mb-3">
           <ArrowLeft className="w-4 h-4" /> Orders
         </button>
 
@@ -157,6 +156,12 @@ export const OrderDetail = () => {
               <Field label="Phone" value={order.customerPhone || '-'} />
               <Field label="Branch" value={order.branchName || order.branchId} />
               <Field label="Total" value={`${order.currency || 'GHS'} ${order.totalPrice?.toFixed(2)}`} />
+              {order.discount && (
+                <>
+                  <Field label="Discount" value={`${order.currency || 'GHS'} ${order.discount.amount.toFixed(2)} (${order.discount.code})`} />
+                  <Field label="Customer pays" value={`${order.currency || 'GHS'} ${(order.amountDue ?? order.totalPrice).toFixed(2)}`} />
+                </>
+              )}
               <Field label="Commission" value={order.commissionAmount != null ? `${order.currency || 'GHS'} ${order.commissionAmount.toFixed(2)}` : 'N/A'} />
               <Field label="Payment Ref" value={order.paymentReference || '-'} />
               <Field label="Created" value={formatDateTime(order.createdAt)} />
@@ -276,7 +281,7 @@ export const OrderDetail = () => {
                     className={`flex-1 ${iosInputCls}`}
                   >
                     <option value="">Unassigned</option>
-                    {branches?.branches.map((b) => (
+                    {branches?.map((b) => (
                       <option key={b.id} value={b.id}>{b.name}</option>
                     ))}
                   </select>
@@ -350,8 +355,8 @@ export const OrderDetail = () => {
 };
 
 const Field = ({ label, value }: { label: string; value: string }) => (
-  <div>
+  <div className="min-w-0">
     <p className="text-xs font-medium text-ios-secondary-label">{label}</p>
-    <p className="text-sm text-ios-label">{value}</p>
+    <p className="text-sm text-ios-label wrap-anywhere">{value}</p>
   </div>
 );

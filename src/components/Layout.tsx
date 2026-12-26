@@ -26,6 +26,8 @@ import {
   GalleryHorizontal,
   LogOut,
   ChevronDown,
+  Menu,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { PAGE_PERMISSIONS } from '../auth/permissions';
@@ -174,6 +176,15 @@ export const Layout = ({ children }: LayoutProps) => {
     }
   }, [openGroups]);
 
+  // Below the lg breakpoint the sidebar is a drawer
+  const [navOpen, setNavOpen] = useState(false);
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setNavOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navOpen]);
+
   const toggleGroup = (id: string) => {
     setOpenGroups((prev) => {
       const next = new Set(prev);
@@ -202,7 +213,8 @@ export const Layout = ({ children }: LayoutProps) => {
       <Link
         key={item.path}
         to={item.path}
-        className={`flex items-center gap-2.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+        onClick={() => setNavOpen(false)}
+        className={`flex items-center gap-2.5 py-2 max-lg:py-3 rounded-xl text-sm font-medium transition-colors ${
           nested ? 'pl-9 pr-3' : 'px-3'
         } ${
           isActive
@@ -218,12 +230,22 @@ export const Layout = ({ children }: LayoutProps) => {
   };
 
   return (
-    <div className="h-screen bg-ios-grouped-bg flex justify-center">
-      <div className="w-full max-w-330 flex">
+    <div className="h-dvh bg-ios-grouped-bg flex justify-center">
+      <div className="w-full max-w-330 flex min-w-0">
+        {navOpen && <div className="fixed inset-0 z-40 bg-black/30 lg:hidden" onClick={() => setNavOpen(false)} />}
+
         {/* Sidebar */}
-        <div className="w-60 shrink-0 flex flex-col px-5 py-7">
-          <div>
-            <img src={logoArt} alt="PrintDecore" className="h-28 w-auto" />
+        <div
+          id="admin-nav"
+          className={`w-60 shrink-0 flex flex-col px-5 py-7 max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-72 max-lg:max-w-[85vw] max-lg:bg-ios-grouped-bg max-lg:px-4 max-lg:pt-[max(1rem,env(safe-area-inset-top))] max-lg:pb-[max(1rem,env(safe-area-inset-bottom))] max-lg:transition-[translate,visibility] max-lg:duration-200 ${
+            navOpen ? 'max-lg:shadow-2xl' : 'max-lg:-translate-x-full max-lg:invisible'
+          }`}
+        >
+          <div className="flex items-center justify-between">
+            <img src={logoArt} alt="PrintDecore" className="h-28 max-lg:h-16 w-auto" />
+            <button type="button" onClick={() => setNavOpen(false)} aria-label="Close menu" className="lg:hidden w-11 h-11 flex items-center justify-center rounded-full text-ios-secondary-label hover:bg-black/5">
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
           <nav className="flex-1 overflow-y-auto space-y-6 pr-1">
@@ -242,7 +264,7 @@ export const Layout = ({ children }: LayoutProps) => {
                     type="button"
                     onClick={() => toggleGroup(group.id)}
                     aria-expanded={isOpen}
-                    className={`flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-sm font-semibold transition-colors hover:bg-black/5 ${
+                    className={`flex items-center gap-2.5 w-full px-3 py-2 max-lg:py-3 rounded-xl text-sm font-semibold transition-colors hover:bg-black/5 ${
                       containsActive && !isOpen ? 'text-ios-label' : 'text-ios-secondary-label'
                     }`}
                   >
@@ -269,7 +291,7 @@ export const Layout = ({ children }: LayoutProps) => {
             <NotificationsToggle />
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-sm font-medium text-ios-secondary-label hover:bg-black/5 transition-colors"
+              className="flex items-center gap-2.5 w-full px-3 py-2 max-lg:py-3 rounded-xl text-sm font-medium text-ios-secondary-label hover:bg-black/5 transition-colors"
             >
               <LogOut className="w-4 h-4" />
               Logout
@@ -278,8 +300,26 @@ export const Layout = ({ children }: LayoutProps) => {
         </div>
 
         {/* Main content */}
-        <div className="flex-1 overflow-y-auto">
-          <main className="p-8 pl-4">{children}</main>
+        <div className="flex-1 min-w-0 flex flex-col">
+          <header className="lg:hidden shrink-0 flex items-center gap-1 px-2 pt-[env(safe-area-inset-top)] bg-white border-b border-ios-gray5">
+            <button
+              type="button"
+              onClick={() => setNavOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={navOpen}
+              aria-controls="admin-nav"
+              className="relative w-11 h-12 flex items-center justify-center text-ios-label"
+            >
+              <Menu className="w-5 h-5" />
+              {newPrinterOrderCount + ordersNeedingPrice > 0 && <span className="absolute top-2.5 right-2 w-2 h-2 rounded-full bg-ios-red" />}
+            </button>
+            <span className="text-sm font-semibold text-ios-label truncate">
+              {[...topLevel, ...groups.flatMap((g) => g.items)].find((i) => i.path === activePath)?.name ?? 'Printdecore'}
+            </span>
+          </header>
+          <div className="flex-1 overflow-y-auto">
+            <main className="p-4 md:p-6 lg:p-8 lg:pl-4 max-lg:pb-[max(1.5rem,env(safe-area-inset-bottom))]">{children}</main>
+          </div>
         </div>
       </div>
     </div>

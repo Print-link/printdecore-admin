@@ -1,3 +1,4 @@
+import { useVisibleArea } from '../../hooks/useVisibleArea';
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
@@ -116,22 +117,24 @@ export function ProductEditor({
     }
   };
 
+  const area = useVisibleArea(true);
+
   const close = () => {
     if (dirty && !window.confirm('Leave without saving your changes?')) return;
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4" onClick={close}>
-      <div className="bg-white rounded-ios-lg shadow-2xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-6 py-4 border-b border-ios-gray5">
-          <div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm md:p-4" style={area} onClick={close}>
+      <div className="bg-white md:rounded-ios-lg shadow-2xl w-full max-w-5xl h-full md:h-[90vh] flex flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between gap-3 px-4 md:px-6 py-4 max-md:pt-[max(1rem,env(safe-area-inset-top))] border-b border-ios-gray5">
+          <div className="min-w-0">
             <h2 className="text-lg font-semibold text-ios-label">{product.name}</h2>
             <p className="text-xs text-ios-secondary-label">
               {product.pricingModel === 'v2' ? 'On the new pricing — setup changes apply straight away; prices go through a draft.' : 'Still priced the old way until you switch it.'}
             </p>
           </div>
-          <button className="w-7 h-7 flex items-center justify-center rounded-full bg-ios-gray6 text-ios-secondary-label hover:bg-ios-gray5" onClick={close} aria-label="Close">
+          <button className="tap w-7 h-7 shrink-0 flex items-center justify-center rounded-full bg-ios-gray6 text-ios-secondary-label hover:bg-ios-gray5" onClick={close} aria-label="Close">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -144,21 +147,21 @@ export function ProductEditor({
             <p className="text-xs text-ios-secondary-label mt-1 mb-4 max-w-md">
               Start from its current options and prices — they’re copied into a draft you can check before anything changes for customers.
             </p>
-            <div className="flex gap-2">
+            <div className="flex gap-2 max-sm:flex-col">
               <Button onClick={convert} disabled={saving}>{saving ? 'Setting up…' : 'Set up from current setup'}</Button>
               <Button variant="secondary" onClick={() => { setDef(blank()); setDirty(true); }}>Start blank</Button>
             </div>
             {error && <div className="mt-4"><Problems message={error.message} problems={error.problems} /></div>}
           </div>
         ) : (
-          <div className="flex-1 flex min-h-0">
-            <nav className="w-52 shrink-0 border-r border-ios-gray5 p-3 space-y-1 bg-ios-gray6/50">
+          <div className="flex-1 flex max-md:flex-col min-h-0">
+            <nav className="w-52 max-md:w-full shrink-0 border-r max-md:border-r-0 max-md:border-b border-ios-gray5 p-3 max-md:p-2 space-y-1 max-md:space-y-0 max-md:flex max-md:overflow-x-auto bg-ios-gray6/50">
               {STEPS.map((s, i) => (
                 <button
                   key={s.id}
                   type="button"
                   onClick={() => go(s.id)}
-                  className={`w-full text-left px-3 py-2 rounded-ios transition-colors ${step === s.id ? 'bg-white shadow-ios' : 'hover:bg-white/60'}`}
+                  className={`w-full max-md:w-auto max-md:shrink-0 max-md:min-h-11 text-left px-3 py-2 rounded-ios transition-colors ${step === s.id ? 'bg-white shadow-ios' : 'hover:bg-white/60'}`}
                 >
                   <span className="flex items-center gap-2 text-sm font-medium text-ios-label">
                     <span className={`w-5 h-5 rounded-full text-[11px] flex items-center justify-center ${step === s.id ? 'bg-brand text-ios-label' : 'bg-ios-gray5 text-ios-secondary-label'}`}>
@@ -166,12 +169,12 @@ export function ProductEditor({
                     </span>
                     {s.label}
                   </span>
-                  <span className="block text-[11px] text-ios-secondary-label ml-7">{s.hint}</span>
+                  <span className="block max-md:hidden text-[11px] text-ios-secondary-label ml-7">{s.hint}</span>
                 </button>
               ))}
             </nav>
-            <div className="flex-1 flex flex-col min-w-0">
-              <div className="flex-1 overflow-y-auto px-6 py-5">
+            <div className="flex-1 flex flex-col min-w-0 min-h-0">
+              <div className="flex-1 overflow-y-auto px-4 md:px-6 py-5">
                 {notes.length > 0 && (
                   <div className="mb-4 rounded-ios bg-ios-gray6 px-3 py-2 text-xs text-ios-secondary-label space-y-0.5">
                     {notes.map((n, i) => <p key={i}>{n}</p>)}
@@ -212,8 +215,8 @@ export function ProductEditor({
                 )}
               </div>
               {(step === 'basics' || step === 'sizes' || step === 'options') && (
-                <div className="px-6 py-3 border-t border-ios-gray5 flex items-center gap-3">
-                  <div className="flex-1">{error && <Problems message={error.message} problems={error.problems} />}</div>
+                <div className="px-4 md:px-6 py-3 max-md:pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-ios-gray5 flex max-md:flex-wrap items-center max-md:justify-end gap-3">
+                  <div className="flex-1 max-md:empty:hidden max-md:basis-full">{error && <Problems message={error.message} problems={error.problems} />}</div>
                   {dirty && <span className="text-xs text-ios-orange">Unsaved changes</span>}
                   <Button variant="secondary" onClick={save} disabled={saving || !dirty}>{saving ? 'Saving…' : 'Save'}</Button>
                   <Button onClick={() => go(STEPS[STEPS.findIndex((s) => s.id === step) + 1].id)} disabled={saving}>Next</Button>

@@ -103,7 +103,7 @@ export const Support = () => {
                       <div className="relative" ref={(el) => { dropdownRefs.current[ticket._id] = el; }} onClick={(e) => e.stopPropagation()}>
                         <button
                           onClick={() => setOpenDropdownId(openDropdownId === ticket._id ? null : ticket._id)}
-                          className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
+                          className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
                           type="button"
                           aria-label="More actions"
                         >
@@ -111,9 +111,9 @@ export const Support = () => {
                         </button>
                         {openDropdownId === ticket._id && (
                           <div className="absolute right-0 mt-1 w-40 bg-white rounded-ios shadow-ios border border-ios-gray5 py-1 z-10">
-                            <button onClick={() => { setSelectedTicket(ticket); setIsViewModalOpen(true); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-label hover:bg-ios-gray6">View Details</button>
-                            <button onClick={() => { setSelectedTicket(ticket); setResponseText(ticket.response || ''); setIsEditModalOpen(true); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-label hover:bg-ios-gray6">Respond</button>
-                            <button onClick={() => { if (window.confirm('Delete this ticket?')) deleteMutation.mutate(ticket._id); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-red hover:bg-ios-red/10">Delete</button>
+                            <button onClick={() => { setSelectedTicket(ticket); setIsViewModalOpen(true); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-label hover:bg-ios-gray6">View Details</button>
+                            <button onClick={() => { setSelectedTicket(ticket); setResponseText(ticket.response || ''); setIsEditModalOpen(true); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-label hover:bg-ios-gray6">Respond</button>
+                            <button onClick={() => { if (window.confirm('Delete this ticket?')) deleteMutation.mutate(ticket._id); setOpenDropdownId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-red hover:bg-ios-red/10">Delete</button>
                           </div>
                         )}
                       </div>

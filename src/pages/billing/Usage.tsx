@@ -13,10 +13,10 @@ export const BillingUsage = () => {
       ) : q.isError || !q.data ? (
         <LoadError onRetry={() => q.refetch()} />
       ) : (
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           <Panel title="Features" aside="Use in the last 30 days" className="lg:col-span-2">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] text-sm">
+              <table className="table-cards w-full xl:min-w-[560px] text-sm">
                 <thead>
                   <tr className="border-b border-ios-gray5 text-left text-xs text-ios-secondary-label">
                     <th className="px-5 py-2 font-medium">Feature</th>
@@ -32,8 +32,8 @@ export const BillingUsage = () => {
                   {rows.map((f) => (
                     <tr key={f.key} className="border-b border-ios-gray5 last:border-0">
                       <td className="px-5 py-2.5 text-ios-label">{f.label}</td>
-                      <td className="px-3 py-2.5 text-right tabular-nums text-ios-label">{f.access}</td>
-                      <td className="px-3 py-2.5 text-right tabular-nums text-ios-label">{f.shops}</td>
+                      <td data-label="On their plan" className="px-3 py-2.5 text-right tabular-nums text-ios-label">{f.access}</td>
+                      <td data-label="Using it" className="px-3 py-2.5 text-right tabular-nums text-ios-label">{f.shops}</td>
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-2">
                           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-ios-gray5" aria-hidden>
@@ -44,7 +44,7 @@ export const BillingUsage = () => {
                           </span>
                         </div>
                       </td>
-                      <td className="px-5 py-2.5 text-right tabular-nums text-ios-secondary-label">{f.events.toLocaleString()}</td>
+                      <td data-label="Activity" className="px-5 py-2.5 text-right tabular-nums text-ios-secondary-label">{f.events.toLocaleString()}</td>
                     </tr>
                   ))}
                 </tbody>

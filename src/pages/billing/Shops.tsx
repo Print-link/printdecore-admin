@@ -6,7 +6,7 @@ import { billingAdmin, type Segment, type ShopBilling } from '../../services/bil
 import { iosInputCls } from '../../components/ui/FormField';
 
 /** The form input style, sized to its content */
-const selectCls = `${iosInputCls.replace('w-full', 'w-auto')} bg-white shadow-ios`;
+const selectCls = `${iosInputCls.replace('w-full', 'w-auto')} bg-white shadow-ios max-sm:flex-1`;
 import { Pagination } from '../../components/Pagination';
 import { BillingFrame, LoadError } from './BillingFrame';
 import { SEGMENT_LABEL, day, ghs, segmentTone, shopTitle, standing, toneText } from './format';
@@ -103,7 +103,7 @@ export const BillingShops = () => {
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search shop, owner, email or phone"
           aria-label="Search shops"
-          className={`${iosInputCls.replace('w-full', 'w-72')} bg-white shadow-ios`}
+          className={`${iosInputCls.replace('w-full', 'w-72')} bg-white shadow-ios max-sm:w-full`}
         />
         <select aria-label="Group" value={segment} onChange={(e) => set({ segment: e.target.value === 'all' ? '' : e.target.value })} className={selectCls}>
           {SEGMENTS.map((s) => (
@@ -131,7 +131,7 @@ export const BillingShops = () => {
         <LoadError onRetry={() => q.refetch()} />
       ) : (
         <div className={`overflow-x-auto rounded-ios bg-white shadow-ios transition-opacity ${q.isFetching && q.data ? 'opacity-70' : ''}`}>
-          <table className="w-full min-w-[860px] text-sm">
+          <table className="table-cards w-full xl:min-w-[860px] text-sm">
             <thead>
               <tr className="whitespace-nowrap border-b border-ios-gray5 text-left text-xs text-ios-secondary-label">
                 <th className="px-5 py-2.5 font-medium">Shop</th>
@@ -139,8 +139,8 @@ export const BillingShops = () => {
                 <th className="px-3 py-2.5 font-medium">Billing</th>
                 <th className="px-3 py-2.5 text-right font-medium">Monthly value</th>
                 <th className="px-3 py-2.5 text-right font-medium">Orders, 30 days</th>
-                <th className="px-3 py-2.5 text-right font-medium">Paid to date</th>
-                <th className="px-5 py-2.5 text-right font-medium">Joined</th>
+                <th className="md:max-xl:hidden px-3 py-2.5 text-right font-medium">Paid to date</th>
+                <th className="md:max-xl:hidden px-5 py-2.5 text-right font-medium">Joined</th>
               </tr>
             </thead>
             <tbody>
@@ -160,17 +160,17 @@ export const BillingShops = () => {
                           <span className="block truncate text-xs text-ios-secondary-label">{s.email}</span>
                         </Link>
                       </td>
-                      <td className="px-3 py-2.5 text-ios-label">
+                      <td data-label="Plan" className="px-3 py-2.5 text-ios-label">
                         {s.planName ?? <span className="text-ios-secondary-label">None</span>}
                         {s.isFounding && <span className="ml-1.5 text-xs text-ios-secondary-label">founding</span>}
                       </td>
-                      <td className={`px-3 py-2.5 ${toneText[segmentTone(s.segment)]}`}>{standing(s)}</td>
-                      <td className="px-3 py-2.5 text-right tabular-nums text-ios-label">{s.mrr ? ghs(s.mrr) : '—'}</td>
-                      <td className="px-3 py-2.5 text-right tabular-nums text-ios-label">
+                      <td data-label="Billing" className={`px-3 py-2.5 ${toneText[segmentTone(s.segment)]}`}>{standing(s)}</td>
+                      <td data-label="Monthly value" className="px-3 py-2.5 text-right tabular-nums text-ios-label">{s.mrr ? ghs(s.mrr) : '—'}</td>
+                      <td data-label="Orders, 30 days" className="px-3 py-2.5 text-right tabular-nums text-ios-label">
                         {s.orders30d || '—'}
                       </td>
-                      <td className="px-3 py-2.5 text-right tabular-nums text-ios-label">{s.totalPaid ? ghs(s.totalPaid) : '—'}</td>
-                      <td className="whitespace-nowrap px-5 py-2.5 text-right text-ios-secondary-label">{day(s.joinedAt)}</td>
+                      <td data-label="Paid to date" className="md:max-xl:hidden px-3 py-2.5 text-right tabular-nums text-ios-label">{s.totalPaid ? ghs(s.totalPaid) : '—'}</td>
+                      <td data-label="Joined" className="md:max-xl:hidden whitespace-nowrap px-5 py-2.5 text-right text-ios-secondary-label">{day(s.joinedAt)}</td>
                     </tr>
                   ))}
               {q.data && q.data.shops.length === 0 && (

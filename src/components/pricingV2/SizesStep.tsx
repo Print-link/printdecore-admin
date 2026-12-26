@@ -91,7 +91,7 @@ export function SizesStep({
       </Section>
 
       {def.sizeMode !== 'none' && (
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex items-center max-md:flex-wrap gap-2 mb-4">
           <span className="text-xs font-medium text-ios-secondary-label">Show sizes in</span>
           <div className="inline-flex p-0.5 bg-ios-gray5 rounded-full">
             {LENGTH_UNITS.map((u) => (
@@ -99,7 +99,7 @@ export function SizesStep({
                 key={u.unit}
                 type="button"
                 onClick={() => setUnit(u.unit)}
-                className={`px-3 py-1 text-xs font-medium rounded-full ${unit === u.unit ? 'bg-white shadow-ios text-ios-label' : 'text-ios-secondary-label'}`}
+                className={`px-3 py-1 max-md:py-2.5 text-xs font-medium rounded-full ${unit === u.unit ? 'bg-white shadow-ios text-ios-label' : 'text-ios-secondary-label'}`}
               >
                 {u.label}
               </button>
@@ -198,9 +198,9 @@ function SizeRow({
   const inLibrary = library.some((s) => s.key === option.key);
   return (
     <div className="px-3 py-2.5">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center max-md:flex-wrap max-md:justify-end gap-3">
         <input type="radio" checked={isDefault} onChange={onDefault} title="Selected by default" />
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 max-md:basis-[80%]">
           <p className="text-sm font-medium text-ios-label">
             {option.name} {linked && <span className="text-[11px] text-ios-gray font-normal">· from the size library</span>}
           </p>
@@ -220,18 +220,18 @@ function SizeRow({
             Save to library
           </Button>
         )}
-        <button type="button" onClick={onRemove} className="p-1.5 rounded-full hover:bg-ios-red/10 text-ios-red" aria-label={`Remove ${option.name}`}>
+        <button type="button" onClick={onRemove} className="tap p-1.5 rounded-full hover:bg-ios-red/10 text-ios-red" aria-label={`Remove ${option.name}`}>
           <Trash2 className="w-4 h-4" />
         </button>
       </div>
       {!linked && (
-        <div className="flex items-center gap-2 mt-2 pl-6">
+        <div className="flex items-center max-md:flex-wrap gap-2 mt-2 pl-6 max-md:pl-0">
           <DimInput mm={option.specs?.widthMm} unit={unit} placeholder="Width" onChange={(w) => onChange({ specs: { ...option.specs, widthMm: w ?? undefined } })} />
           <span className="text-xs text-ios-gray">×</span>
           <DimInput mm={option.specs?.heightMm} unit={unit} placeholder="Height" onChange={(h) => onChange({ specs: { ...option.specs, heightMm: h ?? undefined } })} />
           <span className="text-xs text-ios-gray">{unit}</span>
           <select
-            className={`${smallInputCls} ml-auto`}
+            className={`${smallInputCls} ml-auto max-md:w-full`}
             value=""
             onChange={(e) => e.target.value && onChange({ sizeKey: e.target.value })}
           >
@@ -277,11 +277,11 @@ function AddSize({ unit, library, existing, onAdd }: { unit: LengthUnit; library
       </div>
       <div>
         <Label>Or enter a size</Label>
-        <div className="flex items-center gap-2">
-          <input className={`${inputCls} flex-1`} placeholder="Name, e.g. Roll-up 85 × 200" value={name} onChange={(e) => setName(e.target.value)} />
-          <input className={`${inputCls} w-24`} type="number" min="0" step="any" placeholder="Width" value={w} onChange={(e) => setW(e.target.value)} />
+        <div className="flex items-center max-md:flex-wrap gap-2">
+          <input className={`${inputCls} flex-1 max-md:basis-full`} placeholder="Name, e.g. Roll-up 85 × 200" value={name} onChange={(e) => setName(e.target.value)} />
+          <input className={`${inputCls} w-24 max-md:w-20`} type="number" min="0" step="any" placeholder="Width" value={w} onChange={(e) => setW(e.target.value)} />
           <span className="text-xs text-ios-gray">×</span>
-          <input className={`${inputCls} w-24`} type="number" min="0" step="any" placeholder="Height" value={h} onChange={(e) => setH(e.target.value)} />
+          <input className={`${inputCls} w-24 max-md:w-20`} type="number" min="0" step="any" placeholder="Height" value={h} onChange={(e) => setH(e.target.value)} />
           <span className="text-xs text-ios-gray w-5">{unit}</span>
           <Button
             variant="secondary"

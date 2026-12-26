@@ -33,12 +33,12 @@ export const Services = () => {
           subtitle="The customer-facing catalogue — categories, sub-categories, and the price Printdecore charges for each service."
         />
 
-        <div className="flex gap-1 mb-6 border-b border-ios-gray5">
+        <div className="flex gap-1 mb-6 border-b border-ios-gray5 overflow-x-auto max-sm:-mx-4 max-sm:px-4">
           {(['categories', 'subcategories', 'templates'] as Tab[]).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
+              className={`px-4 max-sm:px-3 py-2 max-md:py-3 whitespace-nowrap text-sm font-medium border-b-2 max-md:mb-0 -mb-px transition-colors ${
                 tab === t ? 'border-brand-hover text-brand-hover' : 'border-transparent text-ios-secondary-label hover:text-ios-label'
               }`}
             >
@@ -130,7 +130,7 @@ function CategoriesTab() {
                 <div className="relative" onClick={(e) => e.stopPropagation()}>
                   <button
                     onClick={() => setOpenMenuId(openMenuId === c.id ? null : c.id)}
-                    className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
+                    className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
                     type="button"
                     aria-label="More actions"
                   >
@@ -138,10 +138,10 @@ function CategoriesTab() {
                   </button>
                   {openMenuId === c.id && (
                     <div className="absolute right-0 mt-1 w-32 bg-white rounded-ios shadow-ios border border-ios-gray5 py-1 z-10">
-                      <button onClick={() => { openEdit(c); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
+                      <button onClick={() => { openEdit(c); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
                       <button
                         onClick={() => { if (confirm(`Delete "${c.name}"?`)) deleteMutation.mutate(c.id); setOpenMenuId(null); }}
-                        className="w-full text-left px-3 py-1.5 text-sm text-ios-red hover:bg-ios-red/10"
+                        className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-red hover:bg-ios-red/10"
                       >
                         Delete
                       </button>
@@ -262,7 +262,7 @@ function SubCategoriesTab() {
                   <div className="relative" onClick={(e) => e.stopPropagation()}>
                     <button
                       onClick={() => setOpenMenuId(openMenuId === s.id ? null : s.id)}
-                      className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
+                      className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
                       type="button"
                       aria-label="More actions"
                     >
@@ -270,10 +270,10 @@ function SubCategoriesTab() {
                     </button>
                     {openMenuId === s.id && (
                       <div className="absolute right-0 mt-1 w-32 bg-white rounded-ios shadow-ios border border-ios-gray5 py-1 z-10">
-                        <button onClick={() => { openEdit(s); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
+                        <button onClick={() => { openEdit(s); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
                         <button
                           onClick={() => { if (confirm(`Delete "${s.name}"?`)) deleteMutation.mutate(s.id); setOpenMenuId(null); }}
-                          className="w-full text-left px-3 py-1.5 text-sm text-ios-red hover:bg-ios-red/10"
+                          className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-red hover:bg-ios-red/10"
                         >
                           Delete
                         </button>
@@ -416,7 +416,7 @@ function TemplatesTab() {
               <div className="relative shrink-0">
                 <button
                   onClick={() => setOpenMenuId(openMenuId === t.id ? null : t.id)}
-                  className="p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
+                  className="tap p-1.5 rounded-full text-ios-gray hover:bg-ios-gray6"
                   type="button"
                   aria-label="More actions"
                 >
@@ -424,10 +424,10 @@ function TemplatesTab() {
                 </button>
                 {openMenuId === t.id && (
                   <div className="absolute right-0 mt-1 w-40 bg-white rounded-ios shadow-ios border border-ios-gray5 py-1 z-10">
-                    <button onClick={() => { openEdit(t); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
+                    <button onClick={() => { openEdit(t); setOpenMenuId(null); }} className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-label hover:bg-ios-gray6">Edit</button>
                     <button
                       onClick={() => { if (confirm(`Delete "${t.name}"?`)) deleteMutation.mutate(t.id); setOpenMenuId(null); }}
-                      className="w-full text-left px-3 py-1.5 text-sm text-ios-red hover:bg-ios-red/10"
+                      className="w-full text-left px-3 py-1.5 max-md:py-3 text-sm text-ios-red hover:bg-ios-red/10"
                     >
                       Delete
                     </button>
@@ -444,7 +444,7 @@ function TemplatesTab() {
 
       <Modal isOpen={modalOpen} onClose={() => { setModalOpen(false); setEditing(null); }} title={editing ? 'Edit Service' : 'Add Service'} size="large">
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label="Sub-Category">
               <select name="subCategoryId" defaultValue={editing?.subCategoryId} required className={iosInputCls}>
                 <option value="">Select a sub-category</option>
@@ -474,7 +474,7 @@ function TemplatesTab() {
             <p className="text-xs text-ios-gray -mt-2">
               What the customer pays. Separate from any vendor's own production rate.
             </p>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <FormField label="Price per unit (GHS)">
                 <input name="pricePerUnit" type="number" min="0" step="0.01" defaultValue={editing?.pricePerUnit} className={iosInputCls} />
               </FormField>

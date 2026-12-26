@@ -79,7 +79,7 @@ export const PrinterSales = () => {
           <div className="flex justify-center py-16"><LoadingSpinner /></div>
         ) : (
           <div className="bg-white rounded-ios shadow-ios overflow-hidden">
-            <table className="w-full text-sm">
+            <table className="table-cards w-full text-sm">
               <thead className="bg-ios-gray6 border-b border-ios-gray5">
                 <tr>
                   <th className="text-left px-4 py-3 font-medium text-ios-secondary-label">Order</th>
@@ -95,14 +95,14 @@ export const PrinterSales = () => {
                 {data?.orders.map((order) => (
                   <tr key={order.id} className="hover:bg-ios-gray6">
                     <td className="px-4 py-3 font-mono text-xs text-ios-secondary-label">#{order.id.slice(-8)}</td>
-                    <td className="px-4 py-3 font-medium text-ios-label">{order.customerName || order.customerPhone || '-'}</td>
-                    <td className="px-4 py-3 text-ios-secondary-label">{order.printerName || '-'} × {order.quantity}</td>
-                    <td className="px-4 py-3">
+                    <td data-label="Customer" className="px-4 py-3 font-medium text-ios-label">{order.customerName || order.customerPhone || '-'}</td>
+                    <td data-label="Printer" className="px-4 py-3 text-ios-secondary-label">{order.printerName || '-'} × {order.quantity}</td>
+                    <td data-label="Status" className="px-4 py-3">
                       <Badge variant={statusVariant[order.status]}>{order.status.replace(/_/g, ' ')}</Badge>
                     </td>
-                    <td className="px-4 py-3 text-right font-medium text-ios-label">GHS {order.totalPrice.toFixed(2)}</td>
-                    <td className="px-4 py-3 text-ios-secondary-label">{formatDateTime(order.createdAt)}</td>
-                    <td className="px-4 py-3 text-right">
+                    <td data-label="Total" className="px-4 py-3 text-right font-medium text-ios-label">GHS {order.totalPrice.toFixed(2)}</td>
+                    <td data-label="Date" className="px-4 py-3 text-ios-secondary-label">{formatDateTime(order.createdAt)}</td>
+                    <td className="card-action px-4 py-3 text-right">
                       <Button size="sm" variant="ghost" onClick={() => openOrder(order)}>View</Button>
                     </td>
                   </tr>
@@ -248,8 +248,8 @@ export const PrinterSales = () => {
 };
 
 const Field = ({ label, value }: { label: string; value: string }) => (
-  <div>
+  <div className="min-w-0">
     <p className="text-xs font-medium text-ios-secondary-label">{label}</p>
-    <p className="text-sm text-ios-label">{value}</p>
+    <p className="text-sm text-ios-label wrap-anywhere">{value}</p>
   </div>
 );

@@ -61,10 +61,10 @@ export const ProductPricing = () => {
 
 function ProductRow({ product: p, hasDraft, onEdit }: { product: EditorProduct; hasDraft: boolean; onEdit: () => void }) {
   return (
-    <div className="flex items-center gap-3 px-4 py-3">
-      <Tag className="w-4 h-4 text-ios-gray shrink-0" />
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-ios-label truncate">
+    <div className="flex items-center gap-3 max-sm:flex-wrap max-sm:justify-end px-4 py-3">
+      <Tag className="w-4 h-4 text-ios-gray shrink-0 max-sm:hidden" />
+      <div className="flex-1 min-w-0 max-sm:basis-full">
+        <p className="text-sm font-medium text-ios-label truncate max-sm:whitespace-normal">
           {p.name} {!p.isActive && <span className="text-xs text-ios-gray font-normal">· hidden</span>}
         </p>
         <p className="text-xs text-ios-secondary-label">

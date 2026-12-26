@@ -61,7 +61,7 @@ function OverviewBody({ o }: { o: Overview }) {
         ))}
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Panel title="Collected by month" aside={`${ghs(o.revenue.allTime)} all time`} className="lg:col-span-2">
           <div className="px-2 pb-3 pt-4">
             <ResponsiveContainer width="100%" height={220}>
@@ -85,7 +85,7 @@ function OverviewBody({ o }: { o: Overview }) {
               {o.planMix.map((p) => (
                 <tr key={p.slug} className="border-b border-ios-gray5 last:border-0">
                   <td className="px-5 py-2.5">
-                    <Link to={`/billing/shops?plan=${p.slug === 'none' ? '' : p.slug}${p.slug === 'none' ? '&segment=no_plan' : ''}`} className="text-ios-label hover:underline">
+                    <Link to={`/billing/shops?plan=${p.slug === 'none' ? '' : p.slug}${p.slug === 'none' ? '&segment=no_plan' : ''}`} className="max-md:block max-md:py-2.5 max-md:-my-2.5 text-ios-label hover:underline">
                       {p.plan}
                     </Link>
                   </td>
@@ -113,7 +113,7 @@ function OverviewBody({ o }: { o: Overview }) {
       </div>
 
       <h2 className="pt-1 text-sm font-semibold text-ios-label">Needs attention</h2>
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <AttentionList
           title="Payment overdue"
           count={c.past_due}
@@ -181,7 +181,7 @@ function AttentionList({
       }
       aside={
         count > 0 && (
-          <Link to={`/billing/shops?segment=${segment}`} className="font-medium text-ios-label hover:underline">
+          <Link to={`/billing/shops?segment=${segment}`} className="tap font-medium text-ios-label hover:underline">
             See all
           </Link>
         )
