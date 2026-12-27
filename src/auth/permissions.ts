@@ -77,6 +77,7 @@ export const PAGE_PERMISSIONS: Record<string, PermissionNeed> = {
   '/reports': 'finance.view',
   '/activity-logs': ['audit.view', 'admins.manage'],
   '/roles': 'admins.manage',
+  '/app-updates': 'admins.manage',
 };
 
 /** The permission for a path: the longest matching prefix in PAGE_PERMISSIONS */
