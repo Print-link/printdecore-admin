@@ -11,8 +11,14 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { ListGroup, ListRow } from '../components/ui/ListGroup';
 import { Badge } from '../components/ui/Badge';
 import { iosInputCls } from '../components/ui/FormField';
+import { Button } from '../components/ui/Button';
+import { ClientBroadcasts } from '../components/email/ClientBroadcasts';
+import { useAuth } from '../contexts/AuthContext';
 
 export const Clients = () => {
+  // Reaches clients of every branch, so a role for one branch isn't enough
+  const mayEmail = useAuth().can('customers.email', null);
+  const [writing, setWriting] = useState(false);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('');
@@ -27,7 +33,8 @@ export const Clients = () => {
   return (
     <Layout>
       <div>
-        <PageHeader title="Clients" />
+        <PageHeader title="Clients" actions={mayEmail && <Button size="sm" onClick={() => setWriting(true)}>Email clients</Button>} />
+        {mayEmail && <ClientBroadcasts writing={writing} onWrite={() => setWriting(true)} onClose={() => setWriting(false)} />}
 
         <div className="flex gap-3 mb-3">
           <input type="text" placeholder="Search clients..." value={search}

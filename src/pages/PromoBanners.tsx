@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowDown, ArrowUp, ImagePlus, Pencil, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, ImagePlus, Pencil, Trash2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { Layout } from '../components/Layout';
 import { LoadingSpinner } from '../components/LoadingSpinner';
@@ -14,8 +14,8 @@ import { FormField, iosInputCls } from '../components/ui/FormField';
 import { promoBannerService, type PromoBanner, type PromoBannerInput } from '../services/promoBannerService';
 
 const KEY = ['promo-banners'];
-const DEFAULT_COLOR = '#14532D';
-const SWATCHES = ['#14532D', '#1E3A8A', '#7C2D12', '#581C87', '#0F172A', '#B45309'];
+const DEFAULT_COLOR = '#FBBF24';
+const SWATCHES = ['#FBBF24', '#14532D', '#1E3A8A', '#7C2D12', '#581C87', '#0F172A', '#B45309'];
 
 const errorMessage = (e: unknown, fallback: string) =>
   (e as { response?: { data?: { message?: string } } })?.response?.data?.message || fallback;
@@ -38,26 +38,42 @@ const toLocalInput = (iso: string | null) => {
 };
 const fromLocalInput = (v: string) => (v ? new Date(v).toISOString() : null);
 
-/** The card as the customer app draws it: coloured panel with text, image on the right */
-const BannerPreview = ({ banner, small }: { banner: Pick<PromoBanner, 'headline' | 'subline' | 'imageUrl' | 'backgroundColor'>; small?: boolean }) => (
-  <div
-    className={`relative overflow-hidden rounded-ios-lg flex ${small ? 'w-40 h-[68px]' : 'w-full aspect-[2.4/1]'}`}
-    style={{ backgroundColor: banner.backgroundColor || DEFAULT_COLOR }}
-  >
-    <div className={`relative z-10 flex flex-col justify-center ${small ? 'w-[60%] px-2' : 'w-[58%] px-5'}`}>
-      <p className={`font-bold text-white leading-tight ${small ? 'text-[9px] line-clamp-2' : 'text-xl line-clamp-3'}`}>{banner.headline || 'Headline'}</p>
-      {banner.subline && !small && <p className="mt-1.5 text-sm text-white/75 leading-snug line-clamp-2">{banner.subline}</p>}
+/** Black or white, whichever reads better on the panel's colour (as in the customer app) */
+const inkOn = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#121212' : '#ffffff';
+};
+
+/** The card as the customer app draws it: a panel of colour with the offer, the photo beside it */
+const BannerPreview = ({ banner, small }: { banner: Pick<PromoBanner, 'headline' | 'subline' | 'imageUrl' | 'backgroundColor'>; small?: boolean }) => {
+  const color = banner.backgroundColor || DEFAULT_COLOR;
+  const ink = inkOn(color);
+  const headline = banner.headline || 'Headline';
+  const size = headline.length <= 20 ? 'text-[32px]' : headline.length <= 38 ? 'text-[26px]' : 'text-[21px]';
+  return (
+    <div className={`flex overflow-hidden rounded-ios-lg ${small ? 'w-32 h-[68px]' : 'w-full max-w-[400px] mx-auto min-h-[200px]'}`} style={{ backgroundColor: color, color: ink }}>
+      <div className={`flex flex-1 min-w-0 flex-col ${small ? 'justify-center px-2' : 'p-5'}`}>
+        <p className={`font-extrabold tracking-[-0.035em] text-balance wrap-anywhere ${small ? 'text-[10px] leading-tight line-clamp-3' : `pb-[0.14em] leading-[1.02] line-clamp-4 ${size}`}`}>{headline}</p>
+        {banner.subline && !small && <p className="mt-1.5 text-sm font-medium leading-snug line-clamp-3">{banner.subline}</p>}
+        {!small && (
+          <span className="mt-auto pt-4">
+            <span className="grid place-items-center w-9 h-9 rounded-full" style={{ backgroundColor: ink, color }}>
+              <ArrowRight className="w-[18px] h-[18px]" strokeWidth={2.5} />
+            </span>
+          </span>
+        )}
+      </div>
+      {banner.imageUrl && (
+        <div className="relative shrink-0 w-[44%]">
+          <img src={banner.imageUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        </div>
+      )}
     </div>
-    {banner.imageUrl && (
-      <img
-        src={banner.imageUrl}
-        alt=""
-        className="absolute inset-y-0 right-0 w-[48%] h-full object-cover"
-        style={{ clipPath: 'ellipse(100% 100% at 100% 50%)' }}
-      />
-    )}
-  </div>
-);
+  );
+};
 
 export const PromoBanners = () => {
   const queryClient = useQueryClient();

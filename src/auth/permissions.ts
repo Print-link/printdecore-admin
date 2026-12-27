@@ -21,6 +21,7 @@ export type AdminPermission =
   | 'vendors.manage'
   | 'customers.view'
   | 'customers.manage'
+  | 'customers.email'
   | 'support.manage'
   | 'messaging.manage'
   | 'content.manage'
