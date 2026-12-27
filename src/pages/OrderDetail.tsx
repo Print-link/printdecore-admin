@@ -11,6 +11,7 @@ import { Button } from '../components/ui/Button';
 import { FormField, iosInputCls } from '../components/ui/FormField';
 import { OrderItemsTable } from '../components/order/OrderItemsTable';
 import { PrintRequestSpec } from '../components/order/PrintRequestSpec';
+import { OrderEmails } from '../components/email/OrderEmails';
 import { QuoteComposer } from '../components/order/QuoteComposer';
 import { formatDateTime } from '../utils/date';
 import { nextStatusesFor } from '../utils/orderStatusFlow';
@@ -323,6 +324,8 @@ export const OrderDetail = () => {
                 <p className="text-sm text-ios-label bg-ios-gray6 rounded-ios p-3 whitespace-pre-wrap">{order.comment}</p>
               </div>
             )}
+
+            {canManage && <OrderEmails orderId={orderId} />}
 
             {timeline.length > 0 && (
               <div>

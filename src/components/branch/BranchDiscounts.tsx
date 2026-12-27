@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import { branchDiscountService, type BranchDiscount, type BranchDiscountInput } from '../../services/branchDiscountService';
 import { useAuth } from '../../contexts/AuthContext';
 import { day, money, reason } from '../../utils/discountFormat';
+import { EmailCode } from '../email/EmailCode';
 import { Modal } from '../Modal';
 import { Button } from '../ui/Button';
 import { FormField, iosInputCls } from '../ui/FormField';
@@ -28,7 +29,10 @@ const copy = (code: string) =>
 export const BranchDiscounts = ({ branchId }: { branchId: string }) => {
   const queryClient = useQueryClient();
   const [form, setForm] = useState<'new' | BranchDiscount | null>(null);
-  const mayEdit = useAuth().can('discounts.manage', branchId);
+  const [emailing, setEmailing] = useState<BranchDiscount | null>(null);
+  const { can } = useAuth();
+  const mayEdit = can('discounts.manage', branchId);
+  const mayEmail = mayEdit && can('customers.view');
   const queryKey = ['branch-discounts', branchId];
   const { data, isLoading, isError } = useQuery({
     queryKey,
@@ -91,6 +95,7 @@ export const BranchDiscounts = ({ branchId }: { branchId: string }) => {
               <p className="mt-0.5 text-xs text-ios-secondary-label">{details.join(' · ')}</p>
               {open && (
                 <div className="flex flex-wrap gap-2 mt-2.5">
+                  {mayEmail && d.status === 'active' && <Button size="sm" variant="secondary" onClick={() => setEmailing(d)}>Email code</Button>}
                   <Button size="sm" variant="secondary" onClick={() => setForm(d)}>Edit</Button>
                   {(d.status === 'active' || d.status === 'paused') && (
                     <Button size="sm" variant="secondary" disabled={setState.isPending} onClick={() => setState.mutate({ id: d.id, action: d.status === 'active' ? 'pause' : 'resume' })}>
@@ -119,6 +124,9 @@ export const BranchDiscounts = ({ branchId }: { branchId: string }) => {
 
       <Modal isOpen={!!form} onClose={() => setForm(null)} title={form === 'new' ? 'Create discount' : `Edit ${form?.code ?? ''}`}>
         {form && <DiscountForm branchId={branchId} discount={form === 'new' ? undefined : form} onClose={() => setForm(null)} onSaved={refresh} />}
+      </Modal>
+      <Modal isOpen={!!emailing} onClose={() => setEmailing(null)} title={`Email ${emailing?.code ?? ''}`} size="large">
+        {emailing && <EmailCode branchId={branchId} discountId={emailing.id} onClose={() => setEmailing(null)} />}
       </Modal>
     </div>
   );
