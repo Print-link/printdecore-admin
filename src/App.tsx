@@ -41,6 +41,7 @@ const ActivityLogs = lazy(() => import("./pages/ActivityLogs").then((m) => ({ de
 const Roles = lazy(() => import("./pages/Roles").then((m) => ({ default: m.Roles })));
 const Waitlist = lazy(() => import("./pages/Waitlist").then((m) => ({ default: m.Waitlist })));
 const Discounts = lazy(() => import("./pages/Discounts").then((m) => ({ default: m.Discounts })));
+const AppUpdates = lazy(() => import("./pages/AppUpdates").then((m) => ({ default: m.AppUpdates })));
 const PromoBanners = lazy(() => import("./pages/PromoBanners").then((m) => ({ default: m.PromoBanners })));
 const PrinterSales = lazy(() => import("./pages/PrinterSales").then((m) => ({ default: m.PrinterSales })));
 const PrinterListings = lazy(() => import("./pages/PrinterListings").then((m) => ({ default: m.PrinterListings })));
@@ -89,6 +90,7 @@ const protectedRoutes = [
   { path: "/whatsapp", element: <WhatsApp /> },
   { path: "/activity-logs", element: <ActivityLogs /> },
   { path: "/roles", element: <Roles /> },
+  { path: "/app-updates", element: <AppUpdates /> },
   { path: "/support", element: <Support /> },
   { path: "/blog", element: <BlogPosts /> },
   { path: "/waitlist", element: <Waitlist /> },

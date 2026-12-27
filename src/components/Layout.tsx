@@ -16,6 +16,7 @@ import {
   MessageCircle,
   History,
   ShieldCheck,
+  Smartphone,
   LifeBuoy,
   Newspaper,
   ListPlus,
@@ -108,6 +109,7 @@ const groups: NavGroup[] = [
       { name: 'Reports', path: '/reports', icon: BarChart3 },
       { name: 'Activity Logs', path: '/activity-logs', icon: History },
       { name: 'Roles & Permissions', path: '/roles', icon: ShieldCheck },
+      { name: 'App Updates', path: '/app-updates', icon: Smartphone },
     ],
   },
 ];
