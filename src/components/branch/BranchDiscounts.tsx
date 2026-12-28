@@ -9,6 +9,7 @@ import { EmailCode } from '../email/EmailCode';
 import { Modal } from '../Modal';
 import { Button } from '../ui/Button';
 import { FormField, iosInputCls } from '../ui/FormField';
+import { PromoDesign, PromoNote } from './PromoDesign';
 import { ShopPayments } from './ShopPayments';
 
 const STATUS: Record<BranchDiscount['status'], [string, string]> = {
@@ -30,6 +31,7 @@ export const BranchDiscounts = ({ branchId }: { branchId: string }) => {
   const queryClient = useQueryClient();
   const [form, setForm] = useState<'new' | BranchDiscount | null>(null);
   const [emailing, setEmailing] = useState<BranchDiscount | null>(null);
+  const [viewing, setViewing] = useState<string | null>(null);
   const { can } = useAuth();
   const mayEdit = can('discounts.manage', branchId);
   const mayEmail = mayEdit && can('customers.view');
@@ -37,9 +39,14 @@ export const BranchDiscounts = ({ branchId }: { branchId: string }) => {
   const { data, isLoading, isError } = useQuery({
     queryKey,
     queryFn: () => branchDiscountService.list(branchId),
-    // Paystack tells the server when the money has gone
-    refetchInterval: ({ state }) => (state.data?.payouts[0]?.status === 'processing' ? 5000 : false),
+    // Paystack tells the server when the money has gone, and promos are emailed in the background
+    refetchInterval: ({ state }) =>
+      state.data?.payouts[0]?.status === 'processing' ||
+      Object.values(state.data?.promos ?? {}).some((p) => p.recipients.some((r) => r.status === 'queued' || r.status === 'sending'))
+        ? 5000
+        : false,
   });
+  const viewed = data?.discounts.find((d) => d.id === viewing);
   const refresh = () => queryClient.invalidateQueries({ queryKey });
 
   const setState = useMutation({
@@ -63,6 +70,7 @@ export const BranchDiscounts = ({ branchId }: { branchId: string }) => {
         {data?.discounts.map((d) => {
           const [label, color] = STATUS[d.status];
           const open = mayEdit && d.status !== 'ended';
+          const promo = mayEdit ? data.promos?.[d.id] : undefined;
           const details = [
             d.perOrderLimit ? `Up to ${money(d.perOrderLimit)} per order` : null,
             d.usesPerCustomer === 1 ? 'Once per customer' : `${d.usesPerCustomer} times per customer`,
@@ -93,8 +101,11 @@ export const BranchDiscounts = ({ branchId }: { branchId: string }) => {
                 {money(d.used)} used{d.held > 0 ? `, ${money(d.held)} held for unpaid orders` : ''} · {d.orders} order{d.orders === 1 ? '' : 's'}
               </p>
               <p className="mt-0.5 text-xs text-ios-secondary-label">{details.join(' · ')}</p>
-              {open && (
+              {promo && d.status === 'active' && <PromoNote promo={promo} />}
+              {(open || promo) && (
                 <div className="flex flex-wrap gap-2 mt-2.5">
+                  {promo && <Button size="sm" variant="secondary" onClick={() => setViewing(d.id)}>View promo</Button>}
+                  {open && <>
                   {mayEmail && d.status === 'active' && <Button size="sm" variant="secondary" onClick={() => setEmailing(d)}>Email code</Button>}
                   <Button size="sm" variant="secondary" onClick={() => setForm(d)}>Edit</Button>
                   {(d.status === 'active' || d.status === 'paused') && (
@@ -110,6 +121,7 @@ export const BranchDiscounts = ({ branchId }: { branchId: string }) => {
                   >
                     End
                   </Button>
+                  </>}
                 </div>
               )}
             </div>
@@ -127,6 +139,9 @@ export const BranchDiscounts = ({ branchId }: { branchId: string }) => {
       </Modal>
       <Modal isOpen={!!emailing} onClose={() => setEmailing(null)} title={`Email ${emailing?.code ?? ''}`} size="large">
         {emailing && <EmailCode branchId={branchId} discountId={emailing.id} onClose={() => setEmailing(null)} />}
+      </Modal>
+      <Modal isOpen={!!viewed} onClose={() => setViewing(null)} title={`${viewed?.code ?? ''} promo`} size="large">
+        {viewed && data?.promos?.[viewed.id] && <PromoDesign branchId={branchId} discount={viewed} promo={data.promos[viewed.id]} />}
       </Modal>
     </div>
   );

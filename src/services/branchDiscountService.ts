@@ -17,6 +17,24 @@ export interface BranchDiscount {
   status: 'active' | 'paused' | 'ended' | 'expired' | 'used_up';
 }
 
+export interface PromoRecipient {
+  email: string;
+  /** both: the manager's address is also the branch's */
+  recipient: 'manager' | 'branch' | 'both';
+  /** null: never sent there */
+  status: 'queued' | 'sending' | 'sent' | 'failed' | null;
+  error: string | null;
+  sentAt: string | null;
+}
+
+/** The designed PDF emailed to the shop */
+export interface DiscountPromo {
+  recipients: PromoRecipient[];
+  missing: ('manager' | 'branch')[];
+  /** What it says has changed since it was last sent */
+  changed: boolean;
+}
+
 export interface PayoutAccount {
   bank: string;
   last4: string;
@@ -42,6 +60,8 @@ export interface BranchDiscounts {
   payouts: ShopPayout[];
   /** Where the shop is paid. null until it has set one up. */
   payoutAccount: PayoutAccount | null;
+  /** By discount id. null or missing when the server can't make them yet. */
+  promos?: Record<string, DiscountPromo> | null;
 }
 
 export interface BranchDiscountInput {
@@ -62,6 +82,8 @@ export const branchDiscountService = {
   create: async (branchId: string, input: BranchDiscountInput): Promise<BranchDiscount> => (await api.post(at(branchId), input)).data.data,
   update: async (branchId: string, id: string, input: BranchDiscountInput) => api.put(`${at(branchId)}/${id}`, input),
   setState: async (branchId: string, id: string, action: 'pause' | 'resume' | 'end') => api.post(`${at(branchId)}/${id}/state`, { action }),
+  promoPdf: async (branchId: string, id: string): Promise<Blob> => (await api.get(`${at(branchId)}/${id}/promo.pdf`, { responseType: 'blob' })).data,
+  sendPromo: (branchId: string, id: string, again: boolean) => post(branchId, `${id}/promo/send`, { again }),
   settle: (branchId: string, amount: number) => post(branchId, 'settle', { amount }),
   pay: (branchId: string, amount: number) => post(branchId, 'payouts', { amount }),
   enterCode: (branchId: string, id: string, code: string) => post(branchId, `payouts/${id}/code`, { code }),
